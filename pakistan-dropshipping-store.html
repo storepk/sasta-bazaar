@@ -13,14 +13,14 @@
   :root{
     --bg:#f7f5ef; --surface:#ffffff; --surface2:#eef3ec; --ink:#14231a; --ink2:#43544a;
     --green:#0c5a34; --green-deep:#083f25; --amber:#e8a020; --amber-soft:#fdf0d3;
-    --line:#d9ded2; --wa:#1faa55; --wa-deep:#128c46; --danger:#b3402a;
+    --line:#d9ded2; --danger:#b3402a;
     --radius:18px;
   }
   @media (prefers-color-scheme: dark){
     :root{
       --bg:#0e1511; --surface:#17211a; --surface2:#1d2a20; --ink:#eef4ee; --ink2:#a9bcab;
       --green:#2f9e63; --green-deep:#0c5a34; --amber:#f0b13e; --amber-soft:#3a2f14;
-      --line:#2c3a2f; --wa:#25c05e; --wa-deep:#1faa55;
+      --line:#2c3a2f;
     }
   }
   *{box-sizing:border-box}
@@ -33,8 +33,6 @@
   .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:12px 20px;font-weight:800;font-size:15px;text-decoration:none;border:2px solid transparent;cursor:pointer;font-family:inherit;text-align:center}
   .btn-buy{background:var(--green);color:#fff;font-size:16px;box-shadow:0 6px 18px rgba(12,90,52,.28)}
   .btn-buy:hover{background:var(--green-deep)}
-  .btn-wa{background:var(--wa);color:#fff}
-  .btn-wa:hover{background:var(--wa-deep)}
   .btn-dark{background:var(--ink);color:var(--bg)}
   .btn-ghost{background:transparent;color:var(--ink);border-color:var(--line)}
   .btn-amber{background:var(--amber);color:#231a02}
@@ -105,15 +103,6 @@
   .card .gal-main{border-radius:12px}
   .card .gal-thumbs{padding:8px 0 0}
   .card .gal-thumb{width:52px;height:52px}
-
-  /* seller setup */
-  .setup{margin:26px 0 0;background:var(--amber-soft);border:1.5px solid var(--amber);border-radius:var(--radius);padding:18px 20px}
-  .setup h2{font-size:19px;margin-bottom:4px}
-  .setup p{margin:0 0 12px;color:var(--ink2);font-size:14.5px}
-  .setup-row{display:flex;gap:10px;flex-wrap:wrap}
-  .setup input{flex:1 1 240px;min-height:48px;border-radius:12px;border:1.5px solid var(--line);padding:10px 14px;font-size:16px;font-family:inherit;background:var(--surface);color:var(--ink)}
-  .setup .ok{font-weight:800;color:var(--green);display:none;margin-top:10px;font-size:14.5px}
-  .setup.attention{outline:3px solid var(--danger);outline-offset:2px}
 
   /* sections */
   section{padding:30px 0 6px}
@@ -196,11 +185,45 @@
   .totals .trow.grand .amt{color:var(--green);font-family:"Bricolage Grotesque",sans-serif}
   .totals .free{color:var(--green);font-weight:800}
   .confirm-btn{width:100%;margin-top:16px;padding:16px;font-size:17px}
+  .confirm-btn:disabled{opacity:.65;cursor:not-allowed}
   .co-note{text-align:center;color:var(--ink2);font-size:13.5px;margin:10px 0 0}
-  .co-wa-warn{display:none;background:var(--amber-soft);border:1.5px solid var(--amber);border-radius:12px;padding:12px 14px;margin-top:14px;font-size:14px;font-weight:700}
-  .co-wa-warn.show{display:block}
-  .co-wa-fallback{display:none;width:100%;margin-top:12px;padding:14px;font-size:15.5px}
-  .co-wa-fallback.show{display:inline-flex}
+  .co-error{display:none;background:#fdf0ec;border:1.5px solid var(--danger);color:var(--danger);border-radius:12px;padding:12px 14px;margin-top:14px;font-size:14.5px;font-weight:700;line-height:1.45}
+  .co-error.show{display:block}
+  /* order success panel */
+  .co-success{display:none;text-align:center;padding:8px 0 2px}
+  .co-success.show{display:block}
+  .co-success .tick{width:64px;height:64px;margin:6px auto 12px;border-radius:50%;background:var(--green);color:#fff;font-size:32px;display:flex;align-items:center;justify-content:center;font-weight:800}
+  .co-success h3{font-size:22px;margin:0 0 8px}
+  .co-success p{margin:0 0 10px;color:var(--ink2);font-size:15px}
+  .co-success .urdu{color:var(--ink);font-weight:700}
+  .co-summary{text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:14px 0;font-size:14.5px}
+  .co-summary .srow{display:flex;justify-content:space-between;gap:12px;padding:4px 0;border-bottom:1px dashed var(--line)}
+  .co-summary .srow:last-child{border-bottom:none}
+  .co-summary .srow span:first-child{color:var(--ink2);font-weight:700;flex:0 0 auto}
+  .co-summary .srow span:last-child{font-weight:800;text-align:right;overflow-wrap:anywhere}
+  .co-summary .srow.grand span:last-child{color:var(--green)}
+  .co-success .btn{width:100%;margin-top:8px}
+
+  /* support chatbot */
+  .chat-fab{position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:50;display:inline-flex;align-items:center;gap:8px;background:var(--green);color:#fff;border:none;border-radius:999px;padding:13px 18px;font-family:inherit;font-size:15px;font-weight:800;cursor:pointer;box-shadow:0 10px 26px rgba(8,63,37,.35);min-height:52px}
+  .chat-fab:hover{background:var(--green-deep)}
+  @media (max-width:820px){.chat-fab{bottom:calc(84px + env(safe-area-inset-bottom))}}
+  .chat-panel{position:fixed;right:16px;bottom:calc(82px + env(safe-area-inset-bottom));z-index:55;width:min(360px,calc(100vw - 24px));max-height:min(540px,72dvh);background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:18px;box-shadow:0 18px 48px rgba(10,20,14,.28);display:none;flex-direction:column;overflow:hidden}
+  @media (max-width:820px){.chat-panel{bottom:calc(148px + env(safe-area-inset-bottom));right:12px}}
+  .chat-panel.open{display:flex}
+  .chat-head{background:var(--green-deep);color:#fff;padding:13px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .chat-head b{font-family:"Bricolage Grotesque",sans-serif;font-size:16.5px;display:block;line-height:1.2}
+  .chat-head small{font-size:12.5px;color:#cfe6d4;font-weight:600}
+  .chat-close{width:40px;height:40px;border-radius:50%;border:1.5px solid rgba(255,255,255,.4);background:transparent;color:#fff;font-size:17px;cursor:pointer;flex:0 0 auto}
+  .chat-msgs{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px;background:var(--bg)}
+  .chat-msg{max-width:86%;padding:10px 13px;border-radius:14px;font-size:14.5px;line-height:1.5;overflow-wrap:anywhere}
+  .chat-msg.bot{background:var(--surface);border:1px solid var(--line);border-bottom-left-radius:4px;align-self:flex-start}
+  .chat-msg.user{background:var(--green);color:#fff;border-bottom-right-radius:4px;align-self:flex-end}
+  .chat-chips{display:flex;flex-wrap:wrap;gap:6px;padding:10px 12px 2px;background:var(--bg)}
+  .chat-chip{border:1.5px solid var(--green);background:var(--surface);color:var(--green);border-radius:999px;padding:8px 12px;font-family:inherit;font-size:13px;font-weight:800;cursor:pointer;min-height:38px}
+  .chat-form{display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--surface)}
+  .chat-form input{flex:1;min-height:46px;border-radius:12px;border:1.5px solid var(--line);padding:10px 12px;font-size:15px;font-family:inherit;background:var(--bg);color:var(--ink);min-width:0}
+  .chat-send{background:var(--green);color:#fff;border:none;border-radius:12px;padding:10px 16px;font-family:inherit;font-weight:800;font-size:14.5px;cursor:pointer;min-height:46px}
   .gal-count{display:inline-block;margin:8px 10px 0;font-size:12.5px;font-weight:800;background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:4px 10px;color:var(--ink)}
   .card .gal-count{margin:6px 0 0}
   body.locked{overflow:hidden}
@@ -461,8 +484,8 @@
     </div>
     <div class="steps">
       <div class="step"><div class="n">1</div><h3>Tap Buy Now</h3><p>Pick your product and tap the green Buy Now button.</p></div>
-      <div class="step"><div class="n">2</div><h3>Fill the short form &amp; confirm</h3><p>Enter your name, mobile number, city, full address and quantity, then tap Confirm Order. Your order opens in WhatsApp, ready to send — no advance payment, no card needed.</p></div>
-      <div class="step"><div class="n">3</div><h3>Pay cash on delivery</h3><p>Trax delivers in 2–3 days anywhere in Pakistan. Pay the total in cash at your door — delivery is already included in the price.</p></div>
+      <div class="step"><div class="n">2</div><h3>Fill the short form &amp; confirm</h3><p>Enter your name, mobile number, city, full address and quantity, then tap Confirm Order. Your order goes straight to our team — no advance payment, no card needed.</p></div>
+      <div class="step"><div class="n">3</div><h3>Team confirms, pay cash on delivery</h3><p>Our team will call or message you on your mobile number to confirm your order and delivery. Trax then delivers in 2–3 days anywhere in Pakistan — pay the total in cash at your door, delivery is already included in the price.</p></div>
     </div>
     <div class="safety">
       <h3>⚠ Gas booster — check photos carefully</h3>
@@ -473,21 +496,12 @@
       <p>Only dip the metal coil part in water — never touch the water while the rod is plugged in, keep the plug and handle dry, and switch off and unplug before taking the rod out.</p>
     </div>
 
-    <div class="setup" id="setup">
-      <h2>Store owner — add your WhatsApp number</h2>
-      <p>Enter the shop's WhatsApp number once (for example 03XX XXXXXXX) and tap Apply. Every customer's confirmed order will then open WhatsApp addressed to this number, with the full order details already typed. The number is kept on this page for every Buy Now form while the page is open.</p>
-      <div class="setup-row">
-        <input id="waInput" type="tel" inputmode="tel" autocomplete="tel" placeholder="WhatsApp number, e.g. 0300 1234567" aria-label="Shop WhatsApp number" />
-        <button class="btn btn-dark" id="waApply" type="button">Apply number</button>
-      </div>
-      <div class="ok" id="waOk">✓ WhatsApp number applied — Buy Now ordering is live for every product on this page.</div>
-    </div>
   </div>
 </section>
 
 <footer>
   <div class="wrap">
-    <p><b>Sasta Bazaar</b> — Daily Needs, Delivered All Over Pakistan. Home, kitchen, beauty and gift products with FREE DELIVERY and Cash on Delivery on every order. All prices include delivery. Delivery via Trax in 2–3 days, all over Pakistan. To order, tap Buy Now on any product, fill the short form and tap Confirm Order.</p>
+    <p><b>Sasta Bazaar</b> — Daily Needs, Delivered All Over Pakistan. Home, kitchen, beauty and gift products with FREE DELIVERY and Cash on Delivery on every order. All prices include delivery. Delivery via Trax in 2–3 days, all over Pakistan. To order, tap Buy Now on any product, fill the short form and tap Confirm Order — our team will contact you to confirm your order and delivery.</p>
   </div>
 </footer>
 
@@ -536,8 +550,8 @@
       </div>
       <div class="field" id="fPhone">
         <label for="coPhone">Mobile number</label>
-        <input id="coPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="e.g. 0300 1234567" />
-        <span class="err">Please enter a valid mobile number (e.g. 0300 1234567).</span>
+        <input id="coPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Your mobile number" />
+        <span class="err">Please enter a valid mobile number.</span>
       </div>
       <div class="field" id="fCity">
         <label for="coCity">City</label>
@@ -556,12 +570,41 @@
         <div class="trow grand"><span>Total (Cash on Delivery)</span><span class="amt" id="tTotal">Rs 0</span></div>
       </div>
 
-      <button type="submit" class="btn btn-wa confirm-btn">✅ Confirm Order</button>
-      <div class="co-wa-warn" id="coWaWarn" role="alert">WhatsApp number is not added yet. Your order details above are saved in this form — the shop owner needs to add their WhatsApp number in the box on this page, then tap Confirm Order again. Nothing you typed will be lost.</div>
-      <a class="btn btn-wa co-wa-fallback" id="coWaLink" href="#" target="_blank" rel="noopener">Open WhatsApp with your order →</a>
-      <p class="co-note">No advance payment. Your order opens in WhatsApp with all details filled — just press send.</p>
+      <div class="co-error" id="coError" role="alert">Sorry, your order could not be sent. Please check your internet connection and tap Confirm Order again. Your details are still filled in — you do not need to type them again.</div>
+      <button type="submit" class="btn btn-buy confirm-btn" id="coConfirmBtn">✅ Confirm Order</button>
+      <p class="co-note">No advance payment. Tap Confirm Order and your order goes to our team — we will call or message you to confirm it.</p>
     </form>
+
+    <div class="co-success" id="coSuccess" role="status">
+      <div class="tick" aria-hidden="true">✓</div>
+      <h3>Order mil gaya hai — Shukriya!</h3>
+      <p class="urdu">آپ کا آرڈر موصول ہو گیا ہے۔ ہماری ٹیم جلد آپ کو کال یا میسج کر کے آرڈر اور ڈیلیوری کنفرم کرے گی۔</p>
+      <p>Thank you! Your order has been received. Our team will call or message you on your mobile number to confirm your order and delivery. Please keep your phone nearby. Payment is Cash on Delivery — pay only when your parcel arrives.</p>
+      <div class="co-summary" id="coSummary"></div>
+      <button type="button" class="btn btn-buy" id="coDone">Done — Continue Shopping</button>
+    </div>
   </div>
+</div>
+
+<button type="button" class="chat-fab" id="chatFab" aria-label="Open support chat">💬 Support Chat</button>
+<div class="chat-panel" id="chatPanel" role="dialog" aria-label="Sasta Bazaar support chat">
+  <div class="chat-head">
+    <div><b>Sasta Bazaar Support</b><small>Sawal poochein — hum yahin jawab dein ge</small></div>
+    <button type="button" class="chat-close" id="chatClose" aria-label="Close support chat">✕</button>
+  </div>
+  <div class="chat-msgs" id="chatMsgs"></div>
+  <div class="chat-chips" id="chatChips">
+    <button type="button" class="chat-chip" data-q="What are the prices?">Prices</button>
+    <button type="button" class="chat-chip" data-q="Is delivery free?">FREE Delivery?</button>
+    <button type="button" class="chat-chip" data-q="Cash on Delivery hai?">Cash on Delivery</button>
+    <button type="button" class="chat-chip" data-q="Delivery kitne din mein hogi?">Delivery Time</button>
+    <button type="button" class="chat-chip" data-q="Order kaise karoon?">How to Order</button>
+    <button type="button" class="chat-chip" data-q="Order confirm kaise hoga?">Order Confirmation</button>
+  </div>
+  <form class="chat-form" id="chatForm">
+    <input id="chatInput" type="text" placeholder="Apna sawal likhein…" aria-label="Type your question" autocomplete="off" />
+    <button type="submit" class="chat-send">Send</button>
+  </form>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -578,7 +621,11 @@
   };
   function fmt(n){ return "Rs " + n.toLocaleString("en-PK"); }
 
-  var shopNumber = "";
+  /* Orders are sent to the team's order sheet via the connected order
+     service. The local list below is only a backup copy kept in this
+     tab after a successful send — it is not the main way orders are saved. */
+  var ORDER_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxWRazgzZbUjyzUAAv4udD-Z7uAaFxahCcPCT31GqyY9vPeT0p2kSRHMj21O-J7OkOQ/exec';
+  var orderSheet = [];
   var toastEl = document.getElementById('toast');
   var toastTimer = null;
   function toast(msg){
@@ -587,20 +634,6 @@
     clearTimeout(toastTimer);
     toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 3400);
   }
-  function cleanNumber(raw){
-    var d = (raw || '').replace(/\D/g, '');
-    if (d.indexOf('0092') === 0) d = d.slice(2);
-    if (d.charAt(0) === '0') d = '92' + d.slice(1);
-    return d;
-  }
-  document.getElementById('waApply').addEventListener('click', function(){
-    var d = cleanNumber(document.getElementById('waInput').value);
-    if (d.length < 11) { toast('Please enter a valid WhatsApp number first.'); return; }
-    shopNumber = d;
-    document.getElementById('waOk').style.display = 'block';
-    document.getElementById('setup').classList.remove('attention');
-    toast('WhatsApp number applied — Buy Now ordering is live.');
-  });
 
   /* ---------- Checkout ---------- */
   var overlay = document.getElementById('checkoutOverlay');
@@ -637,8 +670,12 @@
       img.style.display = 'none';
     }
     qtyInput.value = 1;
-    document.getElementById('coWaWarn').classList.remove('show');
-    document.getElementById('coWaLink').classList.remove('show');
+    document.getElementById('coSuccess').classList.remove('show');
+    var errEl0 = document.getElementById('coError');
+    if (errEl0) errEl0.classList.remove('show');
+    var btn0 = document.getElementById('coConfirmBtn');
+    if (btn0) { btn0.disabled = false; btn0.textContent = '✅ Confirm Order'; }
+    document.getElementById('coForm').style.display = '';
     updateTotals();
     overlay.hidden = false;
     overlay.classList.add('open');
@@ -663,9 +700,10 @@
   qtyInput.addEventListener('change', function(){ qtyInput.value = getQty(); updateTotals(); });
 
   function setInvalid(id, bad){ document.getElementById(id).classList.toggle('invalid', bad); return !bad; }
+  var orderSending = false;
   document.getElementById('coForm').addEventListener('submit', function(e){
     e.preventDefault();
-    if (!current) return;
+    if (!current || orderSending) return;
     var name = document.getElementById('coNameInput').value.trim();
     var phoneRaw = document.getElementById('coPhone').value.trim();
     var phoneDigits = phoneRaw.replace(/\D/g, '');
@@ -676,45 +714,153 @@
     ok = setInvalid('fPhone', phoneDigits.length < 10 || phoneDigits.length > 13) && ok;
     ok = setInvalid('fCity', city.length < 2) && ok;
     ok = setInvalid('fAddr', addr.length < 8) && ok;
-    if (!ok) { toast('Please fill all the delivery details correctly.'); return; }
-    if (!shopNumber) {
-      /* Keep the checkout OPEN so the customer does not lose the details
-         they just typed. Show the warning inside the sheet itself. */
-      document.getElementById('coWaWarn').classList.add('show');
-      document.getElementById('setup').classList.add('attention');
-      toast('WhatsApp number is not added yet — your order details are still in the form.');
-      return;
-    }
-    document.getElementById('coWaWarn').classList.remove('show');
+    var errEl = document.getElementById('coError');
+    if (!ok) { if (errEl) errEl.classList.remove('show'); toast('Please fill all the delivery details correctly.'); return; }
     var q = getQty();
     var total = current.price * q;
-    var lines = [
-      'Assalam-o-Alaikum! New Order — Sasta Bazaar',
-      '',
-      'Product: ' + current.name,
-      'Quantity: ' + q,
-      'Price: ' + fmt(current.price),
-      'Delivery: FREE (all over Pakistan)',
-      'Total (Cash on Delivery): ' + fmt(total),
-      '',
-      'Name: ' + name,
-      'Mobile: ' + phoneRaw,
-      'City: ' + city,
-      'Address: ' + addr,
-      '',
-      'Payment: Cash on Delivery'
-    ];
-    var waUrl = 'https://wa.me/' + shopNumber + '?text=' + encodeURIComponent(lines.join('\n'));
-    /* Show a tappable fallback link first: if the browser or the app
-       webview blocks the automatic popup, the customer can still open
-       WhatsApp themselves with the exact same pre-filled order. */
-    var waLink = document.getElementById('coWaLink');
-    waLink.href = waUrl;
-    waLink.classList.add('show');
-    var opened = window.open(waUrl, '_blank');
-    if (!opened) { waLink.focus(); }
-    toast('Opening WhatsApp — press send to confirm your order. If WhatsApp did not open, tap the green link below the button.');
+    var payload = {
+      product: current.name,
+      quantity: q,
+      unitPrice: current.price,
+      total: total,
+      name: name,
+      phone: phoneRaw,
+      city: city,
+      address: addr
+    };
+    var order = {
+      ref: 'SB-' + Date.now().toString(36).toUpperCase(),
+      product: current.name,
+      quantity: q,
+      price: current.price,
+      delivery: 'FREE',
+      total: total,
+      name: name,
+      mobile: phoneRaw,
+      city: city,
+      address: addr,
+      payment: 'Cash on Delivery',
+      placedAt: new Date().toISOString()
+    };
+    var confirmBtn = document.getElementById('coConfirmBtn');
+    orderSending = true;
+    if (errEl) errEl.classList.remove('show');
+    if (confirmBtn) { confirmBtn.disabled = true; confirmBtn.textContent = '⏳ Placing your order…'; }
+    fetch(ORDER_ENDPOINT, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload)
+    }).then(function(){
+      /* POST has been sent — keep a local backup copy, then show success. */
+      orderSheet.push(order);
+      orderSending = false;
+      if (confirmBtn) { confirmBtn.disabled = false; confirmBtn.textContent = '✅ Confirm Order'; }
+      var rows = [
+        ['Order #', order.ref],
+        ['Product', order.product],
+        ['Quantity', order.quantity],
+        ['Price', fmt(order.price)],
+        ['Delivery', 'FREE — all over Pakistan'],
+        ['Total (Cash on Delivery)', fmt(order.total)],
+        ['Name', order.name],
+        ['Mobile', order.mobile],
+        ['City', order.city],
+        ['Address', order.address]
+      ];
+      var html = '';
+      for (var r = 0; r < rows.length; r++) {
+        html += '<div class="srow' + (rows[r][0].indexOf('Total') === 0 ? ' grand' : '') + '"><span>' + rows[r][0] + '</span><span></span></div>';
+      }
+      var sumEl = document.getElementById('coSummary');
+      sumEl.innerHTML = html;
+      var valSpans = sumEl.querySelectorAll('.srow span:last-child');
+      for (var v = 0; v < rows.length; v++) { valSpans[v].textContent = rows[v][1]; }
+      document.getElementById('coForm').style.display = 'none';
+      document.getElementById('coSuccess').classList.add('show');
+      document.querySelector('.sheet').scrollTop = 0;
+      toast('Order received! Our team will contact you to confirm.');
+    }).catch(function(){
+      /* POST failed — do NOT show success, keep the form and entered details. */
+      orderSending = false;
+      if (confirmBtn) { confirmBtn.disabled = false; confirmBtn.textContent = '✅ Confirm Order'; }
+      if (errEl) errEl.classList.add('show');
+      toast('Order could not be sent. Please try again.');
+    });
   });
+  document.getElementById('coDone').addEventListener('click', closeCheckout);
+
+
+  /* ---------- Support chatbot (answers only from this page's info) ---------- */
+  var chatPanel = document.getElementById('chatPanel');
+  var chatMsgs = document.getElementById('chatMsgs');
+  var chatInput = document.getElementById('chatInput');
+  var chatStarted = false;
+  function addMsg(text, who){
+    var d = document.createElement('div');
+    d.className = 'chat-msg ' + who;
+    d.textContent = text;
+    chatMsgs.appendChild(d);
+    chatMsgs.scrollTop = chatMsgs.scrollHeight;
+  }
+  function priceList(){
+    var out = 'Our products & prices (sab par FREE DELIVERY):';
+    for (var k in PRODUCTS) { out += '\n• ' + PRODUCTS[k].name + ' — ' + fmt(PRODUCTS[k].price); }
+    return out;
+  }
+  function botAnswer(raw){
+    var s = (raw || '').toLowerCase();
+    function has(){ for (var i=0;i<arguments.length;i++){ if (s.indexOf(arguments[i]) !== -1) return true; } return false; }
+    if (has('heater','rod','garam pani','hot water')) return 'NSG F8 Electric Water Heater Rod 2000W — Rs 899, FREE DELIVERY ke saath. Bucket mein rod daalein, plug lagayein, garam pani minutes mein ready. Safety: sirf metal coil pani mein rakhein, plug aur handle geela na karein, aur rod nikalne se pehle switch off karke unplug karein.';
+    if (has('roti')) return 'Insulated Large Roti Cover with Zipper & Handle — Rs 899, FREE DELIVERY ke saath. Roti ko soft aur garam rakhta hai.';
+    if (has('booster','gas')) return 'Super Speed Automatic Gas Pressure Booster — Rs 5,999, FREE DELIVERY ke saath. Ye un gharon ke liye hai jahan gas ka pressure kam hota hai. Order se pehle product ki tamam 4 photos ghaur se dekh lein.';
+    if (has('blackhead','pore','vacuum')) return 'LEGENDARY Blackhead Remover, 3-Piece Deep Pore Vacuum — Rs 1,799, FREE DELIVERY ke saath.';
+    if (has('foot','cream','oxipro','diabetic')) return 'Oxipro Diabetic Foot Cream 75g — Rs 599, FREE DELIVERY ke saath. Dry aur cracked feet ki daily care ke liye moisturising cream hai.';
+    if (has('manicure','pedicure','nail','grooming')) return '11 In 1 Manicure and Pedicure Grooming Kit — Rs 999, FREE DELIVERY ke saath. Nails ki care ke tamam tools ek set mein.';
+    if (has('keychain','camera','projector','kids','gift','bach')) return 'Mini Camera LED Projector Keychain Pack of 2 (Random Designs) — Rs 899, FREE DELIVERY ke saath. Bachon ke liye fun chhota gift hai.';
+    if (has('price','prices','rate','qeemat','cost','kitne','kitna')) return priceList();
+    if (has('deliver','delivery','shipping','charges')) {
+      if (has('free','muft')) return 'Ji haan — delivery bilkul FREE hai, all over Pakistan. Delivery charges pehle se har price mein shamil hain, alag se kuch nahi dena.';
+      if (has('din','day','time','kab','kitne din')) return 'Delivery 2–3 din mein ho jati hai, Trax ke zariye, all over Pakistan — aur delivery FREE hai.';
+      return 'Delivery all over Pakistan FREE hai (price mein shamil) aur aam tor par 2–3 din mein Trax ke zariye mil jati hai.';
+    }
+    if (has('cod','cash','payment','pay','paisay','advance')) return 'Payment Cash on Delivery hai — koi advance nahi, koi card nahi. Parcel milne par total cash apne darwaze par dein. Har price mein delivery pehle se shamil hai.';
+    if (has('confirm','call','contact','team')) return 'Confirm Order dabane par aapka order hamari team ko chala jata hai. Phir hamari team khud aapko aapke diye gaye mobile number par call ya message karke order aur delivery confirm karegi.';
+    if (has('order','buy','kharid','mangwana','kaise')) return 'Order karna asaan hai: 1) Apni pasand ke product par green Buy Now dabayein. 2) Short form mein naam, mobile number, city, mukammal address aur quantity likhein. 3) Confirm Order dabayein — order hamari team ko chala jayega, aur team aapko call/message karke confirm karegi. Payment Cash on Delivery hai.';
+    if (has('product','item','kya kya','sell')) return priceList();
+    if (has('salam','hello','hi','aoa','assalam')) return 'Assalam-o-Alaikum! Sasta Bazaar mein khush aamdeed. Aap products, prices, FREE DELIVERY, Cash on Delivery ya order karne ke bare mein pooch sakte hain.';
+    if (has('shukriya','thank')) return 'Aapka shukriya! Koi aur sawal ho to yahin pooch lein — ya kisi product par Buy Now daba kar order kar dein.';
+    return 'Main aapki in cheezon mein madad kar sakta hoon: products aur unki prices, FREE DELIVERY (all over Pakistan), Cash on Delivery, 2–3 din ki delivery, aur order karne ka tareeqa. Apna sawal likhein ya neeche diye gaye options mein se chunein.';
+  }
+  function openChat(){
+    chatPanel.classList.add('open');
+    if (!chatStarted) {
+      chatStarted = true;
+      addMsg('Assalam-o-Alaikum! Main Sasta Bazaar ka support hoon. Products, prices, FREE DELIVERY, Cash on Delivery ya order ke bare mein kuch bhi poochein.', 'bot');
+    }
+    chatInput.focus();
+  }
+  document.getElementById('chatFab').addEventListener('click', function(){
+    if (chatPanel.classList.contains('open')) { chatPanel.classList.remove('open'); } else { openChat(); }
+  });
+  document.getElementById('chatClose').addEventListener('click', function(){ chatPanel.classList.remove('open'); });
+  document.getElementById('chatForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var v = chatInput.value.trim();
+    if (!v) return;
+    addMsg(v, 'user');
+    chatInput.value = '';
+    setTimeout(function(){ addMsg(botAnswer(v), 'bot'); }, 250);
+  });
+  var chips = document.querySelectorAll('.chat-chip');
+  for (var c = 0; c < chips.length; c++) {
+    chips[c].addEventListener('click', function(){
+      var q = this.getAttribute('data-q');
+      addMsg(q, 'user');
+      var self = this;
+      setTimeout(function(){ addMsg(botAnswer(q), 'bot'); }, 250);
+    });
+  }
 
   /* ---------- Sticky bar ---------- */
   var stickyBar = document.querySelector('.sticky');
