@@ -184,6 +184,12 @@
   .field .err{display:none;color:var(--danger);font-size:13px;font-weight:700;margin-top:5px}
   .field.invalid input,.field.invalid textarea{border-color:var(--danger)}
   .field.invalid .err{display:block}
+  .loc-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:50px;margin-top:10px;border-radius:12px;border:1.5px dashed var(--green);background:var(--surface);color:var(--green);font-family:inherit;font-size:15px;font-weight:800;cursor:pointer;padding:11px 14px;text-align:center}
+  .loc-btn:hover{background:var(--surface2)}
+  .loc-btn:disabled{opacity:.65;cursor:wait}
+  .loc-status{display:none;margin:8px 0 0;font-size:13.5px;font-weight:700;line-height:1.45;color:var(--ink2)}
+  .loc-status.show{display:block}
+  .loc-status.ok{color:var(--green)}
   .qty-row{display:flex;align-items:center;gap:12px}
   .qty-btn{width:48px;height:48px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-size:22px;font-weight:800;cursor:pointer;line-height:1}
   .qty-row input{flex:1;text-align:center;font-weight:800}
@@ -831,6 +837,8 @@
       <div class="field" id="fAddr">
         <label for="coAddr">Complete delivery address</label>
         <textarea id="coAddr" autocomplete="street-address" placeholder="House / street / area / nearest landmark"></textarea>
+        <button type="button" class="loc-btn" id="locBtn">📍 Use my current location / Meri mojooda location use karein</button>
+        <p class="loc-status" id="locStatus" role="status" aria-live="polite"></p>
         <span class="err">Please enter your complete delivery address.</span>
       </div>
 
@@ -976,6 +984,63 @@
   qtyInput.addEventListener('input', updateTotals);
   qtyInput.addEventListener('change', function(){ qtyInput.value = getQty(); updateTotals(); });
 
+  /* ---------- Use my current location ----------
+     Optional helper: fills City + Address from the phone's GPS so a
+     customer who does not know their address can still order. Fields
+     stay fully editable, and manual entry always works as before. */
+  var locPin = '';
+  var locBtn = document.getElementById('locBtn');
+  var locStatus = document.getElementById('locStatus');
+  function setLocStatus(msg, ok){
+    locStatus.textContent = msg;
+    locStatus.className = 'loc-status show' + (ok ? ' ok' : '');
+  }
+  function parseGeoAddress(data){
+    var a = (data && data.address) || {};
+    var city = a.city || (a.city_district ? a.city_district.replace(/\s+District$/i, '') : '') || a.town || a.village || a.county || '';
+    var parts = [];
+    var road = ((a.house_number ? a.house_number + ' ' : '') + (a.road || a.pedestrian || '')).trim();
+    if (road) parts.push(road);
+    var area = a.neighbourhood || a.suburb || a.quarter || a.commercial || '';
+    if (area && area !== city) parts.push(area);
+    if (a.town && a.town !== city && a.town !== area) parts.push(a.town);
+    var address = parts.join(', ');
+    if (address.length < 8 && data && data.display_name) {
+      address = data.display_name.replace(/,\s*Pakistan\s*$/i, '');
+    }
+    return { city: city, address: address };
+  }
+  locBtn.addEventListener('click', function(){
+    if (!navigator.geolocation) {
+      setLocStatus('Is phone/browser mein location available nahi hai — koi baat nahi, apna address khud likh dein.', false);
+      return;
+    }
+    locBtn.disabled = true;
+    setLocStatus('📍 Location mil rahi hai…', false);
+    navigator.geolocation.getCurrentPosition(function(pos){
+      var lat = pos.coords.latitude, lng = pos.coords.longitude;
+      locPin = 'https://maps.google.com/?q=' + lat.toFixed(6) + ',' + lng.toFixed(6);
+      fetch('https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=' + lat + '&lon=' + lng + '&zoom=18&addressdetails=1')
+        .then(function(r){ return r.json(); })
+        .then(function(data){
+          var got = parseGeoAddress(data);
+          if (got.city) document.getElementById('coCity').value = got.city;
+          if (got.address) document.getElementById('coAddr').value = got.address;
+          document.getElementById('fCity').classList.remove('invalid');
+          document.getElementById('fAddr').classList.remove('invalid');
+          locBtn.disabled = false;
+          setLocStatus('✅ Location mil gayi — address check karke confirm karein. Apna ghar number, gali aur qareebi landmark bhi add kar dein.', true);
+        })
+        .catch(function(){
+          locBtn.disabled = false;
+          setLocStatus('📍 Location pin mil gaya hai aur order ke saath chala jayega — bas apna city aur address khud likh dein.', true);
+        });
+    }, function(){
+      locBtn.disabled = false;
+      setLocStatus('Location nahi mil saki — koi baat nahi, apna city aur address khud likh dein. Order bilkul waisay hi ho jayega.', false);
+    }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 });
+  });
+
   function setInvalid(id, bad){ document.getElementById(id).classList.toggle('invalid', bad); return !bad; }
   var orderSending = false;
   document.getElementById('coForm').addEventListener('submit', function(e){
@@ -995,6 +1060,9 @@
     if (!ok) { if (errEl) errEl.classList.remove('show'); toast('Please fill all the delivery details correctly.'); return; }
     var q = getQty();
     var total = current.price * q;
+    /* If the customer used "Use my current location", send the exact
+       maps pin with the address so the delivery team can open the spot. */
+    var orderAddr = (locPin && addr.indexOf(locPin) === -1) ? addr + ' (Location: ' + locPin + ')' : addr;
     var payload = {
       product: current.name,
       quantity: q,
@@ -1003,7 +1071,7 @@
       name: name,
       phone: phoneRaw,
       city: city,
-      address: addr
+      address: orderAddr
     };
     var order = {
       ref: 'SB-' + Date.now().toString(36).toUpperCase(),
@@ -1015,7 +1083,7 @@
       name: name,
       mobile: phoneRaw,
       city: city,
-      address: addr,
+      address: orderAddr,
       payment: 'Cash on Delivery',
       placedAt: new Date().toISOString()
     };
