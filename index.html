@@ -277,6 +277,14 @@
   .confirm-btn{width:100%;margin-top:17px;padding:17px;font-size:18px;min-height:62px;border-radius:15px;flex-direction:column;gap:0;line-height:1.25}
   .confirm-btn:disabled{opacity:.65;cursor:not-allowed}
   .co-note{text-align:center;color:var(--ink2);font-size:13.5px;margin:11px 0 0}
+  .promise-wrap{margin-top:16px}
+  .promise{display:flex;gap:13px;align-items:center;background:var(--surface);border:2px solid var(--line);border-radius:14px;padding:15px 16px;cursor:pointer;margin:0;min-height:60px}
+  .promise input{width:28px;height:28px;min-height:0;flex:0 0 auto;margin:0;accent-color:var(--green);cursor:pointer}
+  .promise span{font-weight:800;font-size:16.5px;line-height:1.45}
+  .promise:has(input:checked){border-color:var(--green);background:var(--surface2)}
+  .promise-wrap .err{display:none;color:var(--danger);font-size:14px;font-weight:700;margin-top:8px;line-height:1.5}
+  .promise-wrap.invalid .promise{border-color:var(--danger)}
+  .promise-wrap.invalid .err{display:block}
   .co-error{display:none;background:#fdf0ec;border:1.5px solid var(--danger);color:var(--danger);border-radius:12px;padding:13px 15px;margin-top:14px;font-size:14.5px;font-weight:700;line-height:1.5}
   .co-error.show{display:block}
   .co-success{display:none;text-align:center;padding:8px 0 2px}
@@ -1026,6 +1034,13 @@
       </div>
 
       <div class="co-error" id="coError" role="alert">Sorry, your order could not be sent. Please check your internet connection and tap Confirm Order again. Your details are still filled in — you do not need to type them again.</div>
+      <div class="promise-wrap" id="fPromise">
+        <label class="promise" for="coPromise">
+          <input type="checkbox" id="coPromise" />
+          <span>Wada karta hoon ke main apna order lazmi wasool karunga.</span>
+        </label>
+        <span class="err" role="alert">Meharbani karke pehle is waday wale box par tick karein, phir Confirm Order dabayein. Shukriya!</span>
+      </div>
       <button type="submit" class="btn btn-buy confirm-btn" id="coConfirmBtn">✅ Confirm Order — Order Pakka Karein<span class="buy-sub">Cash on Delivery · FREE Delivery</span></button>
       <p class="co-note">Confirm Order dabate hi order hamari team ko chala jayega — hum call/message karke confirm karein ge.</p>
     </form>
@@ -1154,6 +1169,9 @@
       img.style.display = 'none';
     }
     qtyInput.value = 1;
+    var promiseEl = document.getElementById('coPromise');
+    if (promiseEl) promiseEl.checked = false;
+    document.getElementById('fPromise').classList.remove('invalid');
     document.getElementById('coSuccess').classList.remove('show');
     var errEl0 = document.getElementById('coError');
     if (errEl0) errEl0.classList.remove('show');
@@ -1182,6 +1200,9 @@
   document.getElementById('qtyPlus').addEventListener('click', function(){ qtyInput.value = Math.min(10, getQty() + 1); updateTotals(); });
   qtyInput.addEventListener('input', updateTotals);
   qtyInput.addEventListener('change', function(){ qtyInput.value = getQty(); updateTotals(); });
+  document.getElementById('coPromise').addEventListener('change', function(){
+    if (this.checked) document.getElementById('fPromise').classList.remove('invalid');
+  });
 
   /* ---------- Use my current location ----------
      Optional helper: fills City + Address from the phone's GPS so a
@@ -1255,8 +1276,19 @@
     ok = setInvalid('fPhone', phoneDigits.length < 10 || phoneDigits.length > 13) && ok;
     ok = setInvalid('fCity', city.length < 2) && ok;
     ok = setInvalid('fAddr', addr.length < 8) && ok;
+    var promiseChecked = document.getElementById('coPromise').checked;
+    ok = setInvalid('fPromise', !promiseChecked) && ok;
     var errEl = document.getElementById('coError');
-    if (!ok) { if (errEl) errEl.classList.remove('show'); toast('Please fill all the delivery details correctly.'); return; }
+    if (!ok) {
+      if (errEl) errEl.classList.remove('show');
+      if (!promiseChecked) {
+        toast('Meharbani karke pehle waday par tick karein: "Wada karta hoon ke main apna order lazmi wasool karunga."');
+        document.getElementById('fPromise').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      } else {
+        toast('Please fill all the delivery details correctly.');
+      }
+      return;
+    }
     var q = getQty();
     var total = current.price * q;
     var payEl = document.querySelector('input[name="payMethod"]:checked');
@@ -1274,7 +1306,9 @@
       city: city,
       address: orderAddr,
       paymentMethod: payMethod,
-      'Payment Method': payMethod
+      'Payment Method': payMethod,
+      promiseAccepted: 'Yes',
+      'Promise Accepted': 'Yes'
     };
     var order = {
       ref: 'SB-' + Date.now().toString(36).toUpperCase(),
