@@ -394,6 +394,16 @@
   .pay-note.show{display:block}
   .totals .sale-amt{color:var(--orange-deep);font-weight:800}
 
+  /* product highlights (store-written, not customer reviews) */
+  .lp-why{margin-top:34px;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:var(--shadow)}
+  @media (max-width:620px){.lp-why{padding:18px}}
+  .lp-why h2{font-size:clamp(22px,3.2vw,28px)}
+  .why-note{color:var(--ink2);font-size:13.5px;font-weight:600;margin:6px 0 0}
+  .why-list{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px 22px}
+  @media (max-width:620px){.why-list{grid-template-columns:1fr}}
+  .why-list li{position:relative;padding-left:34px;font-size:15.5px;line-height:1.55;color:var(--ink)}
+  .why-list li::before{content:"✓";position:absolute;left:0;top:1px;width:23px;height:23px;border-radius:50%;background:var(--green);color:#fff;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center}
+
   /* customer reviews */
   .lp-reviews{margin-top:42px;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:var(--shadow)}
   @media (max-width:620px){.lp-reviews{padding:18px}}
@@ -422,6 +432,14 @@
   .rev-submit{width:100%;margin-top:16px;padding:16px;font-size:17px;min-height:58px;border-radius:14px}
 
   html.sale-over .sale-banner,html.sale-over .sale-chip,html.sale-over .badge.sale,html.sale-over .was{display:none!important}
+
+  /* language toggle (English default / Roman Urdu) */
+  .lang-toggle{flex:0 0 auto;display:flex;background:var(--bg);border:2px solid var(--line);border-radius:999px;padding:3px;gap:2px}
+  .lang-toggle button{border:none;background:transparent;color:var(--ink2);font-family:inherit;font-weight:800;font-size:13.5px;padding:8px 13px;border-radius:999px;cursor:pointer;min-height:38px;white-space:nowrap}
+  .lang-toggle button.is-on{background:var(--green);color:#fff}
+  @media (max-width:760px){.lang-toggle{order:2;margin-left:auto}.lang-toggle button{font-size:12.5px;padding:7px 10px}}
+  html.lang-ur .co-thanks-en{display:none}
+  html:not(.lang-ur) .co-success .urdu{display:none}
 </style>
 <script>if (Date.now() > Date.UTC(2027, 0, 1, 18, 59, 59)) document.documentElement.classList.add('sale-over');</script>
 </head>
@@ -451,6 +469,10 @@
       <button type="submit" class="search-go">Search</button>
       <div class="suggest" id="searchSuggest" role="listbox" aria-label="Search suggestions"></div>
     </form>
+    <div class="lang-toggle" role="group" aria-label="Language / Zubaan">
+      <button type="button" id="langEn" class="is-on" aria-pressed="true">English</button>
+      <button type="button" id="langUr" aria-pressed="false">Roman Urdu</button>
+    </div>
   </div>
 </header>
 
@@ -486,6 +508,11 @@
         </div>
         <div id="lpSafety"></div>
       </div>
+    </div>
+    <div class="lp-why" id="lpWhy">
+      <h2>Product ki Khaasiyat / Why you'll like it</h2>
+      <p class="why-note">Ye highlights Sasta Bazaar ki taraf se likhi gayi hain — customer reviews neeche wale section mein hain.</p>
+      <ul class="why-list" id="whyList"></ul>
     </div>
     <div class="lp-reviews" id="lpReviews">
       <h2>⭐ Customer Reviews</h2>
@@ -566,7 +593,7 @@
     </div>
     <div class="sec-head">
       <h2>Top Products <span class="urdu">— sab se zyada bikne wali</span></h2>
-      <p>Product pasand karein, <b>Buy Now</b> dabayein, chhota sa form bharein — order ek minute se kam mein ho jayega.</p>
+      <p data-i18n="topSub">Choose a product, tap <b>Buy Now</b> and fill the short form — your order takes less than a minute.</p>
     </div>
 
     <div class="toolbar" aria-label="Filter products by category">
@@ -920,9 +947,9 @@
       <p>Sirf 3 steps — paisay parcel milne par dein.</p>
     </div>
     <div class="steps">
-      <div class="step"><div class="n">1</div><div><h3>Product chunein, Buy Now dabayein</h3><p>Jo product chahiye, us ke neeche orange <b>Buy Now</b> button dabayein.</p></div></div>
-      <div class="step"><div class="n">2</div><div><h3>Chhota form bharein, Confirm dabayein</h3><p>Naam, mobile number, sheher aur poora address likhein, phir <b>Confirm Order</b> dabayein.</p></div></div>
-      <div class="step"><div class="n">3</div><div><h3>Team call karegi, parcel par cash dein</h3><p>Hamari team call/message karke order confirm karegi. Delivery 7 din ke andar (aam tor par 2–3 din) — parcel milne par cash dein.</p></div></div>
+      <div class="step"><div class="n">1</div><div><h3>Product chunein, Buy Now dabayein</h3><p data-i18n="step1p">Tap the orange <b>Buy Now</b> button under the product you want.</p></div></div>
+      <div class="step"><div class="n">2</div><div><h3>Chhota form bharein, Confirm dabayein</h3><p data-i18n="step2p">Write your name, mobile number, city and complete address, then tap <b>Confirm Order</b>.</p></div></div>
+      <div class="step"><div class="n">3</div><div><h3>Team call karegi, parcel par cash dein</h3><p data-i18n="step3p">Our team will call or message you to confirm your order. Delivery within 7 days (usually arrives in 2–3 days) — pay in cash when your parcel arrives.</p></div></div>
     </div>
     <div class="safety">
       <h3>⚠ Gas booster — check photos carefully</h3>
@@ -1048,8 +1075,8 @@
     <div class="co-success" id="coSuccess" role="status">
       <div class="tick" aria-hidden="true">✓</div>
       <h3>Order mil gaya hai — Shukriya!</h3>
-      <p class="urdu">آپ کا آرڈر موصول ہو گیا ہے۔ ہماری ٹیم جلد آپ کو کال یا میسج کر کے آرڈر اور ڈیلیوری کنفرم کرے گی۔ ڈیلیوری 7 دن کے اندر ہو جائے گی (عام طور پر 2–3 دن میں مل جاتی ہے)۔</p>
-      <p>Thank you! Your order has been received. Our team will call or message you on your mobile number to confirm your order and delivery. Please keep your phone nearby. Delivery 7 din ke andar ho jayegi (aam tor par 2–3 din mein mil jata hai). Payment is Cash on Delivery — pay only when your parcel arrives.</p>
+      <p class="urdu">Shukriya! Aapka order mil gaya hai. Hamari team jald aapko aapke mobile number par call ya message karke order aur delivery confirm karegi. Meharbani karke apna phone qareeb rakhein. 7 din ke andar delivery ho jayegi (aam tor par 2–3 din mein mil jata hai). Payment Cash on Delivery hai — paisay sirf parcel milne par dein.</p>
+      <p class="co-thanks-en">Thank you! Your order has been received. Our team will call or message you on your mobile number to confirm your order and delivery. Please keep your phone nearby. Delivery within 7 days (usually arrives in 2–3 days). Payment is Cash on Delivery — pay only when your parcel arrives.</p>
       <div class="co-summary" id="coSummary"></div>
       <button type="button" class="btn btn-buy" id="coDone">Done — Continue Shopping</button>
     </div>
@@ -1097,6 +1124,304 @@
     eyebrow:   { slug: "eyebrow-threading-tool", name: "Eyebrow Threading Tool (Random Color)", price: 799, img: "data:image/jpeg;base64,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" }
   };
   function fmt(n){ return "Rs " + n.toLocaleString("en-PK"); }
+
+  /* ---------- Language: English (default) / Roman Urdu toggle ----------
+     First visit opens in English. The toggle in the header switches
+     every customer-facing label; the choice is remembered in this
+     browser for the next visit. Product titles and prices never change. */
+  var LANG = 'en';
+  try { if (localStorage.getItem('sb-lang') === 'ur') LANG = 'ur'; } catch (e) {}
+  function tr(en, ur){ return LANG === 'ur' ? ur : en; }
+  function confirmBtnHTML(){
+    return tr('✅ Confirm Order', '✅ Order Pakka Karein') +
+      '<span class="buy-sub">Cash on Delivery · FREE Delivery</span>';
+  }
+  /* [English, Roman Urdu, ...older mixed variants found on the page] */
+  var I18N = [
+    ['— Rs 100 OFF on products Rs 1,299 and above, FREE Delivery, Cash on Delivery','— Rs 1,299 ya us se zyada ki products par Rs 100 OFF, FREE Delivery, Cash on Delivery'],
+    ['⏰ Offer valid until 1 January 2027','⏰ Offer 1 January 2027 tak valid hai'],
+    ['all over Pakistan','poore Pakistan mein'],
+    ['💵 Cash on Delivery — pay when your parcel arrives','💵 Cash on Delivery — paisay parcel milne par dein'],
+    ['within 7 days','7 din ke andar'],
+    ['(usually arrives in 2–3 days)','(aam tor par 2–3 din mein mil jata hai)'],
+    ['Daily Needs, Delivered All Over Pakistan','Rozana ki zarooratein, poore Pakistan mein delivery'],
+    ['Daily Needs, Delivered All Over Pakistan.','Rozana ki zarooratein, poore Pakistan mein delivery.'],
+    ['— Daily Needs, Delivered All Over Pakistan','— Rozana ki zarooratein, poore Pakistan mein delivery'],
+    ['Search','Dhundein'],
+    ['← All Products','← Saari Products','← Saari Products / All Products'],
+    ['Share','Link Share Karein'],
+    ['🛒 Buy Now','🛒 Abhi Order Karein','🛒 Buy Now — Abhi Order Karein'],
+    ['Buy Now','Abhi Order Karein'],
+    ['Order now · COD','Abhi order karein · COD'],
+    ['Cash on Delivery or Advance Payment · FREE Delivery','Cash on Delivery ya Advance Payment · FREE Delivery'],
+    ['All over Pakistan — delivery is included in the price','Poore Pakistan mein — delivery qeemat mein shamil hai'],
+    ['Pay the total in cash when your parcel arrives','Parcel milne par total raqam cash mein dein'],
+    ['Delivery within 7 days','7 din ke andar delivery'],
+    ['(usually arrives in 2–3 days) — via Trax, all over Pakistan','(aam tor par 2–3 din mein mil jata hai) — Trax, poore Pakistan mein','Aam tor par 2–3 din mein mil jata hai — Trax, poore Pakistan mein'],
+    ["Why you'll like it",'Product ki khaasiyat',"Product ki Khaasiyat / Why you'll like it"],
+    ['These highlights are written by Sasta Bazaar — customer reviews are in the section below.','Ye highlights Sasta Bazaar ki taraf se likhi gayi hain — customer reviews neeche wale section mein hain.'],
+    ['⭐ Customer Reviews','⭐ Customer ke Reviews'],
+    ['✍️ Write a Review','✍️ Apna Review Dein','✍️ Write a Review / Apna Review Dein'],
+    ['After using the product, write your real experience — your review will appear under this product.','Product use karne ke baad apna asal tajurba likhein — aapka review isi product ke neeche nazar aayega.'],
+    ['Your rating:','Rating dein:'],
+    ['Your name','Aapka naam'],['','','/ Aapka naam',],
+    ['City','Sheher'],['','','/ Sheher',],
+    ['Your review','Apna review likhein'],['','','/ Apna review likhein',],
+    ['⭐ Submit Review','⭐ Review Submit Karein'],
+    ['More from Sasta Bazaar','Aur products bhi dekhein','Aur products bhi dekhein — More from Sasta Bazaar'],
+    ['🛍️ See All Products','🛍️ Saari Products Dekhein','🛍️ Saari Products Dekhein / See All Products'],
+    ['Everyday essentials for every home — delivered to your door, all over Pakistan.','Har ghar ke kaam ki cheezein — seedha aap ke darwaze par, poore Pakistan mein.'],
+    ['Rs 100 OFF on Rs 1,299+ products','Rs 100 OFF — Rs 1,299+ products par'],
+    ['🛒 Shop Now','🛒 Products Dekhein','🛒 Products Dekhein — Shop Now'],
+    ['How to order?','Order kaise karein?'],
+    ['Top Products','Sab se zyada bikne wali'],
+    ['— best sellers','products','— sab se zyada bikne wali'],
+    ['🛍️ All Products','🛍️ Saari Products'],
+    ['Home & Kitchen','Ghar aur Kitchen'],
+    ['🏠 Home & Kitchen','🏠 Ghar aur Kitchen'],
+    ['Beauty & Care','Beauty aur Care'],
+    ['💄 Beauty & Care','💄 Beauty aur Care'],
+    ['Kids & Gifts','Bachay aur Tohfe'],
+    ['🎁 Kids & Gifts','🎁 Bachay aur Tohfe'],
+    ['Baby','Baby'],['👶 Baby','👶 Baby'],
+    ['This product was not found','Ye product nahi mila'],
+    ['Try another name, or see all products again.','Koi aur naam likh kar dekhein, ya saari products dobara dekhein.'],
+    ['🛍️ Show All Products','🛍️ Saari Products Dikhao'],
+    ['🔥 Only 20 left','🔥 Sirf 20 baqi hain'],
+    ['🔥 Only 10 left','🔥 Sirf 10 baqi hain'],
+    ['🔥 Only 5 left','🔥 Sirf 5 baqi hain'],
+    ['Trax · within 7 days','Trax · 7 din ke andar'],
+    ['Random Color','Random color'],
+    ['Type-C Charging Only','Sirf Type-C charging'],
+    ['Pack of 2','2 ka pack'],
+    ['Instant hot water in winter — drop the rod in a bucket, plug it in, and hot water is ready in minutes. No geyser needed.','Sardi mein foran garam pani — rod bucket mein daalein, plug lagayein, aur minutes mein garam pani tayyar. Geyser ki zaroorat nahi.','Sardi mein foran garam pani — drop the rod in a bucket, plug it in, and hot water is ready in minutes. No geyser needed.'],
+    ['Your rotis will not go cold — the insulated cover with zipper and handle keeps rotis soft and warm at mealtime.','Roti ab thandi nahi hogi — zipper aur handle wala insulated cover roti ko khane ke waqt soft aur garam rakhta hai.','Roti ab thandi nahi hogi — insulated cover with zipper and handle keeps rotis soft and warm at mealtime.'],
+    ['Low gas pressure? For homes with low gas pressure — an automatic booster to help your stove get a proper flame.','Gas ka pressure kam hai? Kam gas pressure walay gharon ke liye automatic booster — stove ko proper flame milne mein madad karta hai.','Gas ka pressure kam? For homes with low gas pressure — automatic booster to help your stove get a proper flame.'],
+    ["All photos above are this Super Speed booster's own listing photos — please check every photo carefully before ordering this gas appliance.",'Oopar di gayi tamam photos isi Super Speed booster ki asal listing photos hain — is gas appliance ko order karne se pehle har photo gaur se check kar lein.'],
+    ['Non-stick Teflon ironing shoe that fits over your iron — heat resistant cover protects clothes from scorch and shine marks while you press.','Non-stick Teflon ironing shoe jo aap ki iron ke oopar fit ho jata hai — heat resistant cover press karte waqt kapron ko scorch aur shine marks se bachata hai.'],
+    ['Deep pore vacuum cleaner for blackheads — complete 3-piece LEGENDARY set.','Blackheads ke liye deep pore vacuum cleaner — mukammal 3-piece LEGENDARY set.'],
+    ['All photos above show the device, its box and its suction heads.','Oopar di gayi tamam photos mein device, us ka box aur suction heads dikhai dete hain.'],
+    ['Moisturising foot care cream (75g) for dry, cracked feet — part of your daily foot care routine.','Dry aur cracked paon ke liye moisturising foot care cream (75g) — roz ki foot care routine ka hissa.'],
+    ['Complete 11-in-1 grooming kit for nails — manicure and pedicure tools in one set for home use.','Nails ke liye mukammal 11-in-1 grooming kit — manicure aur pedicure ke tools ek hi set mein, ghar par use ke liye.'],
+    ['Smart electric toothbrush with replacement heads — random color. Charging: Type-C only — please charge it with a Type-C cable.','Replacement heads ke saath smart electric toothbrush — random color. Charging sirf Type-C hai — Type-C cable se hi charge karein.'],
+    ['Multicolor glittery long stick-on artificial nails — 12 pieces in the pack, ready to apply at home.','Multicolor glittery lambay stick-on artificial nails — pack mein 12 pieces, ghar par lagane ke liye tayyar.'],
+    ['Saffron (zafran) whitening and brightening cream in a big 500ML jar — daily skincare for a fresh, even-looking glow.','Baray 500ML jar mein zafran (saffron) whitening aur brightening cream — roz ki skincare, fresh aur even-looking glow ke liye.'],
+    ['Set of 6 matte lip glosses in nude and red shades — a full shade range for everyday and party looks in one box.','Nude aur red shades mein 6 matte lip gloss ka set — roz ke look aur party look ke liye poora shade range ek hi box mein.'],
+    ['Handy threading tool for eyebrows and facial hair — shape and clean up at home, no parlour visit needed. Random color.','Eyebrows aur facial hair ke liye handy threading tool — ghar par shape aur clean-up karein, parlour jane ki zaroorat nahi. Random color.'],
+    ['A fun mini camera keychain that projects LED images — a favourite small gift for kids. Random designs, pack of 2.','Mazaydar mini camera keychain jo LED images project karta hai — bachon ke liye pasandeeda chhota gift. Random designs, pack of 2.'],
+    ['Ergonomic one-shoulder sling carrier — carry your baby close and comfortably while keeping a hand free. Breathable mesh design, random color.','Ergonomic one-shoulder sling carrier — baby ko qareeb aur araam se uthayein, ek haath free rahe. Breathable mesh design, random color.'],
+    ['— in just 3 steps','— sirf 3 steps'],
+    ['Just 3 steps — pay when your parcel arrives.','Sirf 3 steps — paisay parcel milne par dein.'],
+    ['Choose a product, tap Buy Now','Product chunein, Abhi Order Karein dabayein','Product chunein, Buy Now dabayein'],
+    ['Fill the short form, tap Confirm','Chhota form bharein, Confirm dabayein'],
+    ['Our team will call, pay cash on delivery','Team call karegi, parcel par cash dein'],
+    ['⚠ Gas booster — check the photos carefully','⚠ Gas booster — photos gaur se check karein','⚠ Gas booster — check photos carefully'],
+    ['Please check all 4 original photos of the Super Speed booster in its product card above carefully before ordering this gas appliance, and follow the instructions that come with it.','Is gas appliance ko order karne se pehle oopar product card mein di gayi Super Speed booster ki tamam 4 asal photos gaur se check kar lein, aur saath aane wali hidayat par amal karein.'],
+    ['⚠ Heater rod safety','⚠ Heater rod ki hifazat'],
+    ['Only dip the metal coil part in water — never touch the water while the rod is plugged in, keep the plug and handle dry, and switch off and unplug before taking the rod out.','Sirf metal coil wala hissa pani mein rakhein — jab rod plug lagi ho to pani ko haath na lagayein, plug aur handle geela na karein, aur rod nikalne se pehle switch off karke unplug karein.'],
+    ['Free Delivery · COD · Within 7 Days','FREE Delivery · COD · 7 din ke andar','Free Delivery · COD · 7 Din Ke Andar'],
+    ['Confirm your order','Order confirm karein'],
+    ['Write your delivery details — you will pay when your parcel arrives.','Apni delivery detail likhein — paisay parcel milne par dein ge.'],
+    ['🚚 FREE DELIVERY — All Over Pakistan','🚚 FREE DELIVERY — poore Pakistan mein'],
+    ['⏱ Delivery within 7 days (usually arrives in 2–3 days)','⏱ 7 din ke andar delivery (aam tor par 2–3 din mein mil jata hai)','⏱ 7 Din Ke Andar Delivery (aam tor par 2–3 din)'],
+    ['Quantity','Tadaad'],['(how many do you need?)','(kitne chahiye?)','/ Kitne chahiye?'],
+    ['Full name','Poora naam'],['','','/ Poora naam',],
+    ['Please enter your full name.','Meharbani karke apna poora naam likhein.'],
+    ['','','/ Apna mobile number',],
+    ['Please enter a valid mobile number.','Meharbani karke sahi mobile number likhein.'],
+    ['Please enter your city.','Meharbani karke apna sheher likhein.'],
+    ['Complete delivery address','Poora delivery address'],['','','/ Poora address',],
+    ['📍 Use my current location','📍 Meri mojooda location use karein','📍 Use my current location / Meri mojooda location use karein'],
+    ['Please enter your complete delivery address.','Meharbani karke apna poora delivery address likhein.'],
+    ['Payment Method','Payment ka tareeqa'],['(how will you pay?)','(payment kaise karein ge?)','/ Payment kaise karein ge?'],
+    ['💵 Cash on Delivery (pay at home)','💵 Cash on Delivery (ghar par payment)'],
+    ['Pay cash at home when your parcel arrives — nothing to pay before that','Parcel milne par ghar par cash dein — pehle koi paisay nahi'],
+    ['Online advance payment — our team will share the details on the call','Online advance payment — details team call par degi'],
+    ['Our team will call to confirm your order and share the advance payment details.','Order confirm karne ke liye hamari team call karegi aur advance payment ki details degi.'],
+    ['Price','Qeemat'],
+    ['Delivery — all over Pakistan','Delivery — poore Pakistan mein'],
+    ['Sorry, your order could not be sent. Please check your internet connection and tap Confirm Order again. Your details are still filled in — you do not need to type them again.','Maazrat, aapka order nahi bheja ja saka. Apna internet connection check karke dobara Order Pakka Karein dabayein. Aapki details bhari hui hain — dobara likhne ki zaroorat nahi.'],
+    ['I promise that I will definitely receive my order.','Wada karta hoon ke main apna order lazmi wasool karunga.'],
+    ['Please tick the promise box first, then tap Confirm Order. Thank you!','Meharbani karke pehle is waday wale box par tick karein, phir Order Pakka Karein dabayein. Shukriya!','Meharbani karke pehle is waday wale box par tick karein, phir Confirm Order dabayein. Shukriya!'],
+    ['✅ Confirm Order','✅ Order Pakka Karein','✅ Confirm Order — Order Pakka Karein'],
+    ['As soon as you tap Confirm Order, your order goes to our team — we will call or message you to confirm.','Order Pakka Karein dabate hi order hamari team ko chala jayega — hum call/message karke confirm karein ge.','Confirm Order dabate hi order hamari team ko chala jayega — hum call/message karke confirm karein ge.'],
+    ['Order received — thank you!','Order mil gaya hai — Shukriya!'],
+    ['Done — Continue Shopping','Theek hai — shopping jaari rakhein'],
+    ['💬 Help','💬 Madad','💬 Help / Madad'],
+    ['Sasta Bazaar Support','Sasta Bazaar — Madad'],
+    ['Ask a question — we will answer right here','Sawal poochein — hum yahin jawab dein ge'],
+    ['Prices','Qeematein'],
+    ['FREE Delivery?','FREE Delivery hai?'],
+    ['Delivery Time','Delivery ka waqt'],
+    ['How to Order','Order kaise karoon?'],
+    ['Order Confirmation','Order ki tasdeeq'],
+    ['Send','Bhejein']
+  ];
+  for (var gn = 1; gn <= 8; gn++) {
+    I18N.push(['📷 ' + gn + (gn === 1 ? ' photo' : ' photos'), '📷 ' + gn + (gn === 1 ? ' tasveer' : ' tasaveer')]);
+  }
+  var I18N_MAP = {};
+  I18N.forEach(function(row){
+    for (var i = 0; i < row.length; i++) I18N_MAP[row[i]] = row;
+  });
+  var I18N_HTML = {
+    topSub: ['Choose a product, tap <b>Buy Now</b> and fill the short form — your order takes less than a minute.',
+             'Product pasand karein, <b>Abhi Order Karein</b> dabayein, chhota sa form bharein — order ek minute se kam mein ho jayega.'],
+    step1p: ['Tap the orange <b>Buy Now</b> button under the product you want.',
+             'Jo product chahiye, us ke neeche orange <b>Abhi Order Karein</b> button dabayein.'],
+    step2p: ['Write your name, mobile number, city and complete address, then tap <b>Confirm Order</b>.',
+             'Naam, mobile number, sheher aur poora address likhein, phir <b>Order Pakka Karein</b> dabayein.'],
+    step3p: ['Our team will call or message you to confirm your order. Delivery within 7 days (usually arrives in 2–3 days) — pay in cash when your parcel arrives.',
+             'Hamari team call/message karke order confirm karegi. 7 din ke andar delivery (aam tor par 2–3 din mein mil jata hai) — parcel milne par cash dein.']
+  };
+  var I18N_ATTR = {
+    'Search products… e.g. heater, cream, nails': ['Search products… e.g. heater, cream, nails','Product dhundein… e.g. heater, cream, nails'],
+    'Product dhundein… e.g. heater, cream, nails': ['Search products… e.g. heater, cream, nails','Product dhundein… e.g. heater, cream, nails'],
+    'How was the product? Write your experience…': ['How was the product? Write your experience…','Product kaisa laga? Apna tajurba likhein…'],
+    'Product kaisa laga? Apna tajurba likhein…': ['How was the product? Write your experience…','Product kaisa laga? Apna tajurba likhein…'],
+    'House / street / area / nearest landmark': ['House / street / area / nearest landmark','Ghar / gali / area / qareebi landmark'],
+    'Ghar / gali / area / qareebi landmark': ['House / street / area / nearest landmark','Ghar / gali / area / qareebi landmark'],
+    'Write your question…': ['Write your question…','Apna sawal likhein…'],
+    'Apna sawal likhein…': ['Write your question…','Apna sawal likhein…'],
+    'Sasta Bazaar — home': ['Sasta Bazaar — home','Sasta Bazaar — home page'],
+    'Sasta Bazaar — home page': ['Sasta Bazaar — home','Sasta Bazaar — home page'],
+    'Search products by name': ['Search products by name','Naam se product dhundein'],
+    'Naam se product dhundein': ['Search products by name','Naam se product dhundein'],
+    'Search suggestions': ['Search suggestions','Search ke mashwaray'],
+    'Search ke mashwaray': ['Search suggestions','Search ke mashwaray'],
+    'Product details': ['Product details','Product ki tafseel'],
+    'Product ki tafseel': ['Product details','Product ki tafseel'],
+    'Previous photo': ['Previous photo','Pichli tasveer'],
+    'Pichli tasveer': ['Previous photo','Pichli tasveer'],
+    'Next photo': ['Next photo','Agli tasveer'],
+    'Agli tasveer': ['Next photo','Agli tasveer'],
+    'Star rating': ['Star rating','Star rating dein'],
+    'Star rating dein': ['Star rating','Star rating dein'],
+    'Filter products by category': ['Filter products by category','Category ke hisaab se products chunein'],
+    'Category ke hisaab se products chunein': ['Filter products by category','Category ke hisaab se products chunein'],
+    'Share this product link': ['Share this product link','Is product ka link share karein'],
+    'Is product ka link share karein': ['Share this product link','Is product ka link share karein'],
+    'Close checkout': ['Close checkout','Checkout band karein'],
+    'Checkout band karein': ['Close checkout','Checkout band karein'],
+    'Decrease quantity': ['Decrease quantity','Tadaad kam karein'],
+    'Tadaad kam karein': ['Decrease quantity','Tadaad kam karein'],
+    'Increase quantity': ['Increase quantity','Tadaad zyada karein'],
+    'Tadaad zyada karein': ['Increase quantity','Tadaad zyada karein'],
+    'Quantity': ['Quantity','Tadaad'],
+    'Tadaad': ['Quantity','Tadaad'],
+    'Open support chat': ['Open support chat','Madad wali chat kholein'],
+    'Madad wali chat kholein': ['Open support chat','Madad wali chat kholein'],
+    'Close support chat': ['Close support chat','Madad wali chat band karein'],
+    'Madad wali chat band karein': ['Close support chat','Madad wali chat band karein'],
+    'Sasta Bazaar support chat': ['Sasta Bazaar support chat','Sasta Bazaar madad wali chat'],
+    'Sasta Bazaar madad wali chat': ['Sasta Bazaar support chat','Sasta Bazaar madad wali chat'],
+    'Type your question': ['Type your question','Apna sawal likhein'],
+    'Apna sawal likhein': ['Type your question','Apna sawal likhein']
+  };
+  var CHAT_Q = [
+    ['What are the prices?','Qeematein kya hain?'],
+    ['Is delivery free?','Kya delivery FREE hai?'],
+    ['Cash on Delivery?','Cash on Delivery hai?'],
+    ['How many days will delivery take?','Delivery kitne din mein hogi?'],
+    ['How do I order?','Order kaise karoon?'],
+    ['How will my order be confirmed?','Order confirm kaise hoga?']
+  ];
+  var EN_TITLE = 'Sasta Bazaar — Daily Needs, Delivered All Over Pakistan | Free Delivery & COD';
+  var UR_TITLE = 'Sasta Bazaar — Rozana ki zarooratein, poore Pakistan mein delivery | FREE Delivery aur Cash on Delivery';
+
+  function applyLang(){
+    document.documentElement.lang = LANG === 'ur' ? 'ur' : 'en';
+    document.documentElement.classList.toggle('lang-ur', LANG === 'ur');
+    var enBtn = document.getElementById('langEn'), urBtn = document.getElementById('langUr');
+    if (enBtn && urBtn) {
+      enBtn.classList.toggle('is-on', LANG === 'en');
+      urBtn.classList.toggle('is-on', LANG === 'ur');
+      enBtn.setAttribute('aria-pressed', LANG === 'en' ? 'true' : 'false');
+      urBtn.setAttribute('aria-pressed', LANG === 'ur' ? 'true' : 'false');
+    }
+    /* static text nodes (skip user-written reviews, chat history,
+       order summary values, product titles and the toggle itself) */
+    var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+      acceptNode: function(node){
+        var el = node.parentElement;
+        if (!el) return NodeFilter.FILTER_REJECT;
+        if (el.closest('script,style,.rev-list,.chat-msgs,#coSummary,#revSummary,.card h3,#lpTitle,#coName,#tItemLabel,.lang-toggle,[data-i18n]')) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    var nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(function(node){
+      var raw = node.nodeValue, key = raw.trim();
+      var row = I18N_MAP[key];
+      if (!row) return;
+      var lead = raw.match(/^\s*/)[0], tail = raw.match(/\s*$/)[0];
+      node.nodeValue = lead + tr(row[0], row[1]) + tail;
+    });
+    document.querySelectorAll('[data-i18n]').forEach(function(el){
+      var pair = I18N_HTML[el.getAttribute('data-i18n')];
+      if (pair) el.innerHTML = tr(pair[0], pair[1]);
+    });
+    document.querySelectorAll('[placeholder],[aria-label]').forEach(function(el){
+      ['placeholder','aria-label'].forEach(function(attr){
+        var v = el.getAttribute(attr);
+        if (!v) return;
+        var pair = I18N_ATTR[v];
+        if (pair) { el.setAttribute(attr, tr(pair[0], pair[1])); return; }
+        if (attr === 'aria-label') {
+          var nv = v;
+          if (LANG === 'ur') {
+            nv = nv.replace(/^View product details: /, 'Product ki tafseel dekhein: ')
+                   .replace(/ photo (\d+)$/, ' tasveer $1')
+                   .replace(/^(\d+) stars?$/, '$1 star');
+          } else {
+            nv = nv.replace(/^Product ki tafseel dekhein: /, 'View product details: ')
+                   .replace(/ tasveer (\d+)$/, ' photo $1');
+          }
+          if (nv !== v) el.setAttribute(attr, nv);
+        }
+      });
+    });
+    /* chatbot quick replies ask in the chosen language */
+    document.querySelectorAll('.chat-chip').forEach(function(chip, i){
+      if (CHAT_Q[i]) chip.setAttribute('data-q', tr(CHAT_Q[i][0], CHAT_Q[i][1]));
+    });
+    /* dynamic areas re-render in the chosen language */
+    if (typeof defaultTitle !== 'undefined') defaultTitle = tr(EN_TITLE, UR_TITLE);
+    if (document.body.classList.contains('view-category') && typeof currentCategory !== 'undefined' && currentCategory) {
+      updateCatHead();
+    } else if (!document.body.classList.contains('view-product')) {
+      document.title = tr(EN_TITLE, UR_TITLE);
+    }
+    if (typeof lpKey !== 'undefined' && lpKey && document.body.classList.contains('view-product')) {
+      var keepPhoto = (typeof lpIndex !== 'undefined') ? lpIndex : 0;
+      renderLanding(lpKey);
+      if (keepPhoto) lpShowPhoto(keepPhoto);
+      stickyBtn.textContent = tr('🛒 Buy Now', '🛒 Abhi Order Karein');
+      stickySmall.textContent = tr('FREE DELIVERY · Cash on Delivery', 'FREE DELIVERY · Cash on Delivery');
+    } else if (typeof resetStickyHome === 'function' && typeof stickyBtn !== 'undefined' && stickyBtn) {
+      resetStickyHome();
+    }
+    if (typeof applyFilter === 'function' && typeof searchInput !== 'undefined' && searchInput) applyFilter();
+    if (typeof syncPayMethod === 'function') syncPayMethod();
+    var cBtn = document.getElementById('coConfirmBtn');
+    if (cBtn && !cBtn.disabled) cBtn.innerHTML = confirmBtnHTML();
+    /* chat history restarts so the greeting and answers match */
+    if (typeof chatMsgs !== 'undefined' && chatMsgs) {
+      var wasOpen = chatPanel.classList.contains('open');
+      chatMsgs.innerHTML = '';
+      chatStarted = false;
+      if (wasOpen) openChat();
+    }
+    if (typeof suggestEl !== 'undefined' && suggestEl && suggestEl.classList.contains('open')) renderSuggest();
+  }
+  function setLang(lang){
+    LANG = lang === 'ur' ? 'ur' : 'en';
+    try { localStorage.setItem('sb-lang', LANG); } catch (e) {}
+    applyLang();
+  }
+  document.getElementById('langEn').addEventListener('click', function(){ setLang('en'); });
+  document.getElementById('langUr').addEventListener('click', function(){ setLang('ur'); });
 
   /* New Year Sale window: active only until 1 January 2027, 23:59
      Pakistan time (18:59 UTC). After that moment the banner, the
@@ -1176,7 +1501,7 @@
     var errEl0 = document.getElementById('coError');
     if (errEl0) errEl0.classList.remove('show');
     var btn0 = document.getElementById('coConfirmBtn');
-    if (btn0) { btn0.disabled = false; btn0.innerHTML = '✅ Confirm Order — Order Pakka Karein<span class="buy-sub">Cash on Delivery · FREE Delivery</span>'; }
+    if (btn0) { btn0.disabled = false; btn0.innerHTML = confirmBtnHTML(); }
     document.getElementById('coForm').style.display = '';
     updateTotals();
     overlay.hidden = false;
@@ -1232,11 +1557,11 @@
   }
   locBtn.addEventListener('click', function(){
     if (!navigator.geolocation) {
-      setLocStatus('Is phone/browser mein location available nahi hai — koi baat nahi, apna address khud likh dein.', false);
+      setLocStatus(tr('Location is not available on this phone/browser — no problem, just write your address yourself.','Is phone/browser mein location available nahi hai — koi baat nahi, apna address khud likh dein.'), false);
       return;
     }
     locBtn.disabled = true;
-    setLocStatus('📍 Location mil rahi hai…', false);
+    setLocStatus(tr('📍 Getting your location…','📍 Location mil rahi hai…'), false);
     navigator.geolocation.getCurrentPosition(function(pos){
       var lat = pos.coords.latitude, lng = pos.coords.longitude;
       locPin = 'https://maps.google.com/?q=' + lat.toFixed(6) + ',' + lng.toFixed(6);
@@ -1249,15 +1574,15 @@
           document.getElementById('fCity').classList.remove('invalid');
           document.getElementById('fAddr').classList.remove('invalid');
           locBtn.disabled = false;
-          setLocStatus('✅ Location mil gayi — address check karke confirm karein. Apna ghar number, gali aur qareebi landmark bhi add kar dein.', true);
+          setLocStatus(tr('✅ Location found — please check the address and confirm. Also add your house number, street and nearest landmark.','✅ Location mil gayi — address check karke confirm karein. Apna ghar number, gali aur qareebi landmark bhi add kar dein.'), true);
         })
         .catch(function(){
           locBtn.disabled = false;
-          setLocStatus('📍 Location pin mil gaya hai aur order ke saath chala jayega — bas apna city aur address khud likh dein.', true);
+          setLocStatus(tr('📍 Your location pin was found and will go with your order — just write your city and address yourself.','📍 Location pin mil gaya hai aur order ke saath chala jayega — bas apna sheher aur address khud likh dein.'), true);
         });
     }, function(){
       locBtn.disabled = false;
-      setLocStatus('Location nahi mil saki — koi baat nahi, apna city aur address khud likh dein. Order bilkul waisay hi ho jayega.', false);
+      setLocStatus(tr('We could not get your location — no problem, just write your city and address yourself. Your order will go through just the same.','Location nahi mil saki — koi baat nahi, apna sheher aur address khud likh dein. Order bilkul waisay hi ho jayega.'), false);
     }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 });
   });
 
@@ -1282,10 +1607,10 @@
     if (!ok) {
       if (errEl) errEl.classList.remove('show');
       if (!promiseChecked) {
-        toast('Meharbani karke pehle waday par tick karein: "Wada karta hoon ke main apna order lazmi wasool karunga."');
+        toast(tr('Please tick the promise first: "I promise that I will definitely receive my order."','Meharbani karke pehle waday par tick karein: "Wada karta hoon ke main apna order lazmi wasool karunga."'));
         document.getElementById('fPromise').scrollIntoView({ behavior: 'smooth', block: 'center' });
       } else {
-        toast('Please fill all the delivery details correctly.');
+        toast(tr('Please fill all the delivery details correctly.','Meharbani karke tamam delivery details sahi likhein.'));
       }
       return;
     }
@@ -1327,7 +1652,7 @@
     var confirmBtn = document.getElementById('coConfirmBtn');
     orderSending = true;
     if (errEl) errEl.classList.remove('show');
-    if (confirmBtn) { confirmBtn.disabled = true; confirmBtn.textContent = '⏳ Placing your order…'; }
+    if (confirmBtn) { confirmBtn.disabled = true; confirmBtn.textContent = tr('⏳ Placing your order…','⏳ Aapka order bheja ja raha hai…'); }
     fetch(ORDER_ENDPOINT, {
       method: 'POST',
       mode: 'no-cors',
@@ -1337,19 +1662,19 @@
       /* POST has been sent — keep a local backup copy, then show success. */
       orderSheet.push(order);
       orderSending = false;
-      if (confirmBtn) { confirmBtn.disabled = false; confirmBtn.innerHTML = '✅ Confirm Order — Order Pakka Karein<span class="buy-sub">Cash on Delivery · FREE Delivery</span>'; }
+      if (confirmBtn) { confirmBtn.disabled = false; confirmBtn.innerHTML = confirmBtnHTML(); }
       var rows = [
-        ['Order #', order.ref],
-        ['Product', order.product],
-        ['Quantity', order.quantity],
-        ['Price', fmt(order.price)],
-        ['Delivery', 'FREE — all over Pakistan'],
-        ['Payment Method', order.payment],
-        ['Total', fmt(order.total)],
-        ['Name', order.name],
-        ['Mobile', order.mobile],
-        ['City', order.city],
-        ['Address', order.address]
+        [tr('Order #','Order #'), order.ref],
+        [tr('Product','Product'), order.product],
+        [tr('Quantity','Tadaad'), order.quantity],
+        [tr('Price','Qeemat'), fmt(order.price)],
+        [tr('Delivery','Delivery'), tr('FREE — all over Pakistan','FREE — poore Pakistan mein')],
+        [tr('Payment Method','Payment ka tareeqa'), order.payment === 'Advance Payment' ? tr('Advance Payment','Advance Payment') : tr('Cash on Delivery','Cash on Delivery')],
+        [tr('Total','Total'), fmt(order.total)],
+        [tr('Name','Naam'), order.name],
+        [tr('Mobile','Mobile'), order.mobile],
+        [tr('City','Sheher'), order.city],
+        [tr('Address','Address'), order.address]
       ];
       var html = '';
       for (var r = 0; r < rows.length; r++) {
@@ -1362,13 +1687,13 @@
       document.getElementById('coForm').style.display = 'none';
       document.getElementById('coSuccess').classList.add('show');
       document.querySelector('.sheet').scrollTop = 0;
-      toast('Order received! Our team will contact you to confirm.');
+      toast(tr('Order received! Our team will contact you to confirm.','Order mil gaya hai! Hamari team confirm karne ke liye rabta karegi.'));
     }).catch(function(){
       /* POST failed — do NOT show success, keep the form and entered details. */
       orderSending = false;
-      if (confirmBtn) { confirmBtn.disabled = false; confirmBtn.innerHTML = '✅ Confirm Order — Order Pakka Karein<span class="buy-sub">Cash on Delivery · FREE Delivery</span>'; }
+      if (confirmBtn) { confirmBtn.disabled = false; confirmBtn.innerHTML = confirmBtnHTML(); }
       if (errEl) errEl.classList.add('show');
-      toast('Order could not be sent. Please try again.');
+      toast(tr('Order could not be sent. Please try again.','Order nahi bheja ja saka. Meharbani karke dobara koshish karein.'));
     });
   });
   document.getElementById('coDone').addEventListener('click', closeCheckout);
@@ -1387,13 +1712,53 @@
     chatMsgs.scrollTop = chatMsgs.scrollHeight;
   }
   function priceList(){
-    var out = SALE_ACTIVE
-      ? '🎉 New Year Sale (1 January tak valid): Rs 1,299 aur us se zyada wali products par Rs 100 OFF — neeche wali prices mein discount shamil hai. Sab par FREE DELIVERY, Cash on Delivery ya Advance Payment dono available hain:'
-      : 'Our products & prices (sab par FREE DELIVERY, Cash on Delivery ya Advance Payment dono available hain):';
-    for (var k in PRODUCTS) { out += '\n• ' + PRODUCTS[k].name + ' — ' + fmt(PRODUCTS[k].price) + (PRODUCTS[k].was ? ' (pehle ' + fmt(PRODUCTS[k].was) + ')' : ''); }
+    var out;
+    if (LANG === 'ur') {
+      out = SALE_ACTIVE
+        ? '🎉 New Year Sale (1 January tak valid): Rs 1,299 aur us se zyada wali products par Rs 100 OFF — neeche wali qeematon mein discount shamil hai. Sab par FREE DELIVERY, Cash on Delivery ya Advance Payment dono available hain:'
+        : 'Hamari products aur qeematein (sab par FREE DELIVERY, Cash on Delivery ya Advance Payment dono available hain):';
+    } else {
+      out = SALE_ACTIVE
+        ? '🎉 New Year Sale (valid until 1 January): Rs 100 OFF on products of Rs 1,299 and above — the discount is already included in the prices below. FREE DELIVERY on everything, and both Cash on Delivery and Advance Payment are available:'
+        : 'Our products and prices (FREE DELIVERY on everything, and both Cash on Delivery and Advance Payment are available):';
+    }
+    for (var k in PRODUCTS) { out += '\n• ' + PRODUCTS[k].name + ' — ' + fmt(PRODUCTS[k].price) + (PRODUCTS[k].was ? tr(' (was ',' (pehle ') + fmt(PRODUCTS[k].was) + ')' : ''); }
     return out;
   }
+  function botAnswerEn(raw){
+    var s = (raw || '').toLowerCase();
+    function has(){ for (var i=0;i<arguments.length;i++){ if (s.indexOf(arguments[i]) !== -1) return true; } return false; }
+    if (SALE_ACTIVE && has('sale','offer','discount','new year')) return '🎉 The New Year Sale is on — valid until 1 January! Rs 100 OFF on products of Rs 1,299 and above: Gas Booster Rs 5,899 (was Rs 5,999), Blackhead Remover Rs 1,699 (was Rs 1,799), Smart Toothbrush Rs 1,299 (was Rs 1,399), Lip Gloss Set Rs 1,299 (was Rs 1,399) and Baby Carrier Rs 1,199 (was Rs 1,299). FREE DELIVERY on all other products too, and both Cash on Delivery and Advance Payment are available.';
+    if (has('heater','rod','garam pani','hot water')) return 'NSG F8 Electric Water Heater Rod 2000W — Rs 899 with FREE DELIVERY. Drop the rod in a bucket, plug it in, and hot water is ready in minutes. Safety: only dip the metal coil part in water, keep the plug and handle dry, and switch off and unplug before taking the rod out.';
+    if (has('roti')) return 'Insulated Large Roti Cover with Zipper & Handle — Rs 899 with FREE DELIVERY. It keeps rotis soft and warm.';
+    if (has('booster','gas')) return 'Super Speed Automatic Gas Pressure Booster — ' + fmt(PRODUCTS.booster.price) + (PRODUCTS.booster.was ? ' (Rs 100 OFF in the New Year Sale, was ' + fmt(PRODUCTS.booster.was) + ')' : '') + ' with FREE DELIVERY. It is for homes where gas pressure is low. Please check all 4 product photos carefully before ordering.';
+    if (has('blackhead','pore','vacuum')) return 'LEGENDARY Blackhead Remover, 3-Piece Deep Pore Vacuum — ' + fmt(PRODUCTS.blackhead.price) + (PRODUCTS.blackhead.was ? ' (Rs 100 OFF in the New Year Sale, was ' + fmt(PRODUCTS.blackhead.was) + ')' : '') + ' with FREE DELIVERY.';
+    if (has('zafrani','zafran','whitening','brightening','saffron','kesar')) return 'Zafrani Cream - Skincare Product 500ML — Rs 899 with FREE DELIVERY. A saffron whitening and brightening cream in a big 500ML jar, for daily skincare.';
+    if (has('foot','cream','oxipro','diabetic')) return 'Oxipro Diabetic Foot Cream 75g — Rs 599 with FREE DELIVERY. A moisturising cream for daily care of dry and cracked feet.';
+    if (has('iron','istri','teflon')) return 'China Teflon Iron Cover Protector | Non Stick Garments Care Cover For Iron | Iron Cover Heat Resistant Ironing Shoe for Clothes Protection - Premium Quality — Rs 699 with FREE DELIVERY. A heat resistant ironing shoe that protects clothes from scorch and shine marks.';
+    if (has('toothbrush','tooth','brush','dant')) return 'Smart Electric Toothbrush with Replacement Heads Random Color — ' + fmt(PRODUCTS.toothbrush.price) + (PRODUCTS.toothbrush.was ? ' (Rs 100 OFF in the New Year Sale, was ' + fmt(PRODUCTS.toothbrush.was) + ')' : '') + ' with FREE DELIVERY. Note: it charges by Type-C only — please charge it with a Type-C cable.';
+    if (has('artificial','glitter','stick-on','stick on','nakhun','nails')) return 'Multicolor Glittery Long Stick-On Artificial Nails – 12 Pcs — Rs 699 with FREE DELIVERY. There are 12 pieces in the pack.';
+    if (has('manicure','pedicure','nail','grooming')) return '11 In 1 Manicure and Pedicure Grooming Kit — Rs 999 with FREE DELIVERY. All the nail care tools in one set.';
+    if (has('lip','gloss','lipstick')) return '6 Pcs Nude & Red Matte Lip Gloss Set — ' + fmt(PRODUCTS.lipgloss.price) + (PRODUCTS.lipgloss.was ? ' (Rs 100 OFF in the New Year Sale, was ' + fmt(PRODUCTS.lipgloss.was) + ')' : '') + ' with FREE DELIVERY. Six matte lip glosses in nude and red shades in one set.';
+    if (has('eyebrow','threading','brow')) return 'Eyebrow Threading Tool (Random Color) — Rs 799 with FREE DELIVERY. A handy tool for threading eyebrows and facial hair at home. The color is random.';
+    if (has('baby','carrier','sling')) return 'Baby Carrier, Ergonomic Baby Strap One Shoulder Sling (Random Color) — ' + fmt(PRODUCTS.baby.price) + (PRODUCTS.baby.was ? ' (Rs 100 OFF in the New Year Sale, was ' + fmt(PRODUCTS.baby.was) + ')' : '') + ' with FREE DELIVERY. An ergonomic one-shoulder sling to carry your baby close and comfortably. The color is random.';
+    if (has('keychain','camera','projector','kids','gift','bach')) return 'Mini Camera LED Projector Keychain Pack of 2 (Random Designs) — Rs 899 with FREE DELIVERY. A fun little gift for kids.';
+    if (has('cod','cash','payment','pay','paisay','advance')) return 'There are 2 ways to pay: 1) Cash on Delivery — pay cash at home when your parcel arrives, nothing to pay before that. 2) Advance Payment (online) — choose this option in the order form and our team will call you with the advance payment details. FREE delivery is already included in every price.';
+    if (has('deliver','delivery','shipping','charges')) {
+      if (has('free','muft')) return 'Yes — delivery is completely FREE, all over Pakistan. Delivery charges are already included in every price, there is nothing extra to pay. Delivery within 7 days (usually arrives in 2–3 days).';
+      if (has('din','day','time','kab','kitne din','long')) return 'Delivery within 7 days — it usually arrives in 2–3 days, via Trax, all over Pakistan — and delivery is FREE.';
+      return 'Delivery is FREE all over Pakistan (included in the price) and arrives within 7 days via Trax — usually in just 2–3 days.';
+    }
+    if (has('price','prices','rate','qeemat','cost','kitne','kitna')) return priceList();
+    if (has('confirm','call','contact','team')) return 'When you tap Confirm Order, your order goes to our team. Our team will then call or message you on the mobile number you gave to confirm your order and delivery.';
+    if (has('order','buy','kharid','mangwana','kaise')) return 'Ordering is easy: 1) Tap the orange Buy Now button on the product you like. 2) In the short form, write your name, mobile number, city, complete address and quantity. 3) Tap Confirm Order — your order goes to our team, and the team will call or message you to confirm. Pay by Cash on Delivery or Advance Payment (online) — choose whichever is easier in the order form.';
+    if (has('product','item','kya kya','sell')) return priceList();
+    if (has('salam','hello','hi','aoa','assalam')) return 'Assalam-o-Alaikum! Welcome to Sasta Bazaar. You can ask about products, prices, FREE DELIVERY, Cash on Delivery or how to order.';
+    if (has('shukriya','thank')) return 'Thank you! If you have another question, ask it here — or tap Buy Now on a product to place your order.';
+    return 'I can help you with: products and their prices, FREE DELIVERY (all over Pakistan), Cash on Delivery, delivery within 7 days (usually 2–3 days), and how to order. Write your question or choose one of the options below.';
+  }
   function botAnswer(raw){
+    if (LANG === 'en') return botAnswerEn(raw);
     var s = (raw || '').toLowerCase();
     function has(){ for (var i=0;i<arguments.length;i++){ if (s.indexOf(arguments[i]) !== -1) return true; } return false; }
     if (SALE_ACTIVE && has('sale','offer','discount','new year')) return '🎉 New Year Sale chal rahi hai — 1 January tak valid! Rs 1,299 aur us se zyada wali products par Rs 100 OFF hai: Gas Booster Rs 5,899 (pehle Rs 5,999), Blackhead Remover Rs 1,699 (pehle Rs 1,799), Smart Toothbrush Rs 1,299 (pehle Rs 1,399), Lip Gloss Set Rs 1,299 (pehle Rs 1,399) aur Baby Carrier Rs 1,199 (pehle Rs 1,299). Baaki sab products par bhi FREE DELIVERY hai, aur Cash on Delivery ya Advance Payment dono available hain.';
@@ -1413,23 +1778,23 @@
     if (has('keychain','camera','projector','kids','gift','bach')) return 'Mini Camera LED Projector Keychain Pack of 2 (Random Designs) — Rs 899, FREE DELIVERY ke saath. Bachon ke liye fun chhota gift hai.';
     if (has('cod','cash','payment','pay','paisay','advance')) return 'Payment ke 2 tareeqay hain: 1) Cash on Delivery — parcel milne par ghar par cash dein, pehle koi paisay nahi. 2) Advance Payment (online) — order form mein ye option chunein, phir hamari team call karke advance payment ki details degi. Har price mein FREE delivery pehle se shamil hai.';
     if (has('deliver','delivery','shipping','charges')) {
-      if (has('free','muft')) return 'Ji haan — delivery bilkul FREE hai, all over Pakistan. Delivery charges pehle se har price mein shamil hain, alag se kuch nahi dena. Delivery 7 din ke andar hoti hai (aam tor par 2–3 din mein mil jata hai).';
-      if (has('din','day','time','kab','kitne din')) return 'Delivery 7 din ke andar ho jati hai — aam tor par 2–3 din mein mil jata hai, Trax ke zariye, all over Pakistan — aur delivery FREE hai.';
-      return 'Delivery all over Pakistan FREE hai (price mein shamil) aur 7 din ke andar Trax ke zariye mil jati hai — aam tor par 2–3 din mein hi mil jata hai.';
+      if (has('free','muft')) return 'Ji haan — delivery bilkul FREE hai, poore Pakistan mein. Delivery charges pehle se har price mein shamil hain, alag se kuch nahi dena. Delivery 7 din ke andar hoti hai (aam tor par 2–3 din mein mil jata hai).';
+      if (has('din','day','time','kab','kitne din')) return 'Delivery 7 din ke andar ho jati hai — aam tor par 2–3 din mein mil jata hai, Trax ke zariye, poore Pakistan mein — aur delivery FREE hai.';
+      return 'Delivery poore Pakistan mein FREE hai (qeemat mein shamil) aur 7 din ke andar Trax ke zariye mil jati hai — aam tor par 2–3 din mein hi mil jata hai.';
     }
     if (has('price','prices','rate','qeemat','cost','kitne','kitna')) return priceList();
     if (has('confirm','call','contact','team')) return 'Confirm Order dabane par aapka order hamari team ko chala jata hai. Phir hamari team khud aapko aapke diye gaye mobile number par call ya message karke order aur delivery confirm karegi.';
-    if (has('order','buy','kharid','mangwana','kaise')) return 'Order karna asaan hai: 1) Apni pasand ke product par green Buy Now dabayein. 2) Short form mein naam, mobile number, city, mukammal address aur quantity likhein. 3) Confirm Order dabayein — order hamari team ko chala jayega, aur team aapko call/message karke confirm karegi. Payment Cash on Delivery ya Advance Payment (online) — jo aapko asaan lage, order form mein chunein.';
+    if (has('order','buy','kharid','mangwana','kaise')) return 'Order karna asaan hai: 1) Apni pasand ke product par orange Abhi Order Karein button dabayein. 2) Short form mein naam, mobile number, city, mukammal address aur quantity likhein. 3) Confirm Order dabayein — order hamari team ko chala jayega, aur team aapko call/message karke confirm karegi. Payment Cash on Delivery ya Advance Payment (online) — jo aapko asaan lage, order form mein chunein.';
     if (has('product','item','kya kya','sell')) return priceList();
     if (has('salam','hello','hi','aoa','assalam')) return 'Assalam-o-Alaikum! Sasta Bazaar mein khush aamdeed. Aap products, prices, FREE DELIVERY, Cash on Delivery ya order karne ke bare mein pooch sakte hain.';
-    if (has('shukriya','thank')) return 'Aapka shukriya! Koi aur sawal ho to yahin pooch lein — ya kisi product par Buy Now daba kar order kar dein.';
+    if (has('shukriya','thank')) return 'Aapka shukriya! Koi aur sawal ho to yahin pooch lein — ya kisi product par Abhi Order Karein daba kar order kar dein.';
     return 'Main aapki in cheezon mein madad kar sakta hoon: products aur unki prices, FREE DELIVERY (all over Pakistan), Cash on Delivery, 7 din ke andar delivery (aam tor par 2–3 din), aur order karne ka tareeqa. Apna sawal likhein ya neeche diye gaye options mein se chunein.';
   }
   function openChat(){
     chatPanel.classList.add('open');
     if (!chatStarted) {
       chatStarted = true;
-      addMsg('Assalam-o-Alaikum! Main Sasta Bazaar ka support hoon. Products, prices, FREE DELIVERY, Cash on Delivery ya order ke bare mein kuch bhi poochein.', 'bot');
+      addMsg(tr('Assalam-o-Alaikum! I am Sasta Bazaar support. Ask me anything about products, prices, FREE DELIVERY, Cash on Delivery or ordering.','Assalam-o-Alaikum! Main Sasta Bazaar ka support hoon. Products, qeematein, FREE DELIVERY, Cash on Delivery ya order ke bare mein kuch bhi poochein.'), 'bot');
     }
     chatInput.focus();
   }
@@ -1489,7 +1854,7 @@
       navigator.share({ title: 'Sasta Bazaar', text: pname + ' — Sasta Bazaar, FREE DELIVERY + Cash on Delivery', url: url }).catch(function(){});
     } else {
       copyText(url, function(ok){
-        toast(ok ? 'Product link copied — share it anywhere!' : 'Copy this link: ' + url);
+        toast(ok ? tr('Product link copied — share it anywhere!','Product ka link copy ho gaya — kahin bhi share karein!') : tr('Copy this link: ','Ye link copy karein: ') + url);
       });
     }
   }
@@ -1504,6 +1869,125 @@
      title, price, stock badge, FREE DELIVERY + COD and a big Buy Now. */
   var slugToKey = {};
   for (var pk in PRODUCTS) slugToKey[PRODUCTS[pk].slug] = pk;
+
+  /* Store-written product highlights — listing facts only, NOT customer
+     reviews. No names, no ratings, no testimonials. */
+  var COD_LINE = 'Cash on Delivery + FREE delivery — paisay parcel milne par dein, delivery 7 din ke andar (aam tor par 2–3 din mein mil jata hai).';
+  var HIGHLIGHTS = {
+    heater: [
+      '2000W electric heater rod — sardi mein foran garam pani ke liye.',
+      'Bas rod bucket mein daalein, plug lagayein, aur minutes mein garam pani tayyar.',
+      'Geyser ki zaroorat nahi — seedha bucket mein use karein.',
+      COD_LINE
+    ],
+    roti: [
+      'Insulated cover roti ko garam aur soft rakhta hai — roti ab thandi nahi hogi.',
+      'Zipper aur handle ke saath — band karna aur uthana asaan.',
+      'Large size — khane ke waqt poori family ki rotiyan ek saath rakhein.',
+      COD_LINE
+    ],
+    booster: [
+      'Kam gas pressure walay gharon ke liye automatic gas pressure booster.',
+      'Stove ko proper flame milne mein madad karta hai jab gas ka pressure kam ho.',
+      'Order se pehle oopar di gayi saari asal photos gaur se check kar lein.',
+      COD_LINE
+    ],
+    ironcover: [
+      'Non-stick Teflon ironing shoe jo aap ki iron ke oopar fit ho jata hai.',
+      'Heat resistant cover — press karte waqt kapron ki hifazat karta hai.',
+      'Kapron ko scorch aur shine marks se bachane mein madad karta hai.',
+      COD_LINE
+    ],
+    blackhead: [
+      'Blackheads ke liye deep pore vacuum cleaner.',
+      'Complete 3-piece LEGENDARY set — device, box aur suction heads photos mein dikhai dete hain.',
+      'Ghar baithe apni skin care routine mein shamil karein.',
+      COD_LINE
+    ],
+    oxipro: [
+      '75g ki moisturising foot care cream.',
+      'Dry aur cracked feet ke liye — roz ki foot care routine ka hissa.',
+      'Diabetic foot cream — paon ki dekh bhaal ke liye banayi gayi hai.',
+      COD_LINE
+    ],
+    manicure: [
+      'Complete 11-in-1 grooming kit — sab tools ek hi set mein.',
+      'Manicure aur pedicure dono ke tools shamil hain.',
+      'Ghar par use ke liye — parlour jane ki zaroorat nahi.',
+      COD_LINE
+    ],
+    keychain: [
+      'Mini camera keychain jo LED images project karta hai.',
+      'Pack of 2 — do keychains ek saath, random designs.',
+      'Bachon ke liye mazaydar chhota sa gift.',
+      COD_LINE
+    ],
+    toothbrush: [
+      'Smart electric toothbrush, replacement heads ke saath.',
+      'Charging sirf Type-C se — Type-C cable se charge karein.',
+      'Random color mein bheja jata hai.',
+      COD_LINE
+    ],
+    nails: [
+      'Pack mein 12 pieces — multicolor glittery long artificial nails.',
+      'Stick-on nails, ghar par lagane ke liye tayyar.',
+      'Party ya roz ke look ke liye asaan aur jaldi tayyar.',
+      COD_LINE
+    ],
+    zafrani: [
+      'Bara 500ML jar — lamba chalne wala pack.',
+      'Zafran (saffron) whitening aur brightening cream.',
+      'Roz ki skincare ke liye — fresh, even-looking glow ke liye.',
+      COD_LINE
+    ],
+    lipgloss: [
+      '6 pieces ka matte lip gloss set, ek hi box mein.',
+      'Nude aur red shades — poora shade range ek saath.',
+      'Roz ke look aur party look, dono ke liye.',
+      COD_LINE
+    ],
+    baby: [
+      'Ergonomic one-shoulder sling carrier — baby ko qareeb aur araam se uthayein.',
+      'Ek haath free rehta hai, baby aap ke saath chipka rehta hai.',
+      'Breathable mesh design, random color mein bheja jata hai.',
+      COD_LINE
+    ],
+    eyebrow: [
+      'Eyebrows aur facial hair ke liye handy threading tool.',
+      'Ghar par hi shape aur clean-up karein — parlour visit ki zaroorat nahi.',
+      'Random color mein bheja jata hai.',
+      COD_LINE
+    ]
+  };
+
+  var COD_LINE_EN = 'Cash on Delivery + FREE delivery — pay when your parcel arrives, delivery within 7 days (usually arrives in 2–3 days).';
+  var HIGHLIGHTS_EN = {
+    heater: ['2000W electric heater rod — for instant hot water in winter.','Just drop the rod in a bucket, plug it in, and hot water is ready in minutes.','No geyser needed — use it straight in a bucket.', COD_LINE_EN],
+    roti: ['The insulated cover keeps rotis warm and soft — no more cold rotis.','With zipper and handle — easy to close and carry.','Large size — keep the whole family\'s rotis together at mealtime.', COD_LINE_EN],
+    booster: ['Automatic gas pressure booster for homes with low gas pressure.','Helps your stove get a proper flame when gas pressure is low.','Please check all the original photos above carefully before ordering.', COD_LINE_EN],
+    ironcover: ['Non-stick Teflon ironing shoe that fits over your iron.','Heat resistant cover — protects your clothes while you press.','Helps protect clothes from scorch and shine marks.', COD_LINE_EN],
+    blackhead: ['Deep pore vacuum cleaner for blackheads.','Complete 3-piece LEGENDARY set — device, box and suction heads are shown in the photos.','Add it to your skin care routine at home.', COD_LINE_EN],
+    oxipro: ['75g moisturising foot care cream.','For dry and cracked feet — part of your daily foot care routine.','Diabetic foot cream — made for foot care.', COD_LINE_EN],
+    manicure: ['Complete 11-in-1 grooming kit — all tools in one set.','Manicure and pedicure tools are both included.','For home use — no need to go to a parlour.', COD_LINE_EN],
+    keychain: ['Mini camera keychain that projects LED images.','Pack of 2 — two keychains together, random designs.','A fun little gift for kids.', COD_LINE_EN],
+    toothbrush: ['Smart electric toothbrush with replacement heads.','Charges by Type-C only — charge it with a Type-C cable.','Sent in a random color.', COD_LINE_EN],
+    nails: ['12 pieces in the pack — multicolor glittery long artificial nails.','Stick-on nails, ready to apply at home.','Quick and easy for a party or everyday look.', COD_LINE_EN],
+    zafrani: ['Big 500ML jar — a long-lasting pack.','Saffron (zafran) whitening and brightening cream.','For daily skincare — for a fresh, even-looking glow.', COD_LINE_EN],
+    lipgloss: ['Set of 6 matte lip glosses in one box.','Nude and red shades — the full shade range together.','For both everyday and party looks.', COD_LINE_EN],
+    baby: ['Ergonomic one-shoulder sling carrier — carry your baby close and comfortably.','One hand stays free while your baby stays close to you.','Breathable mesh design, sent in a random color.', COD_LINE_EN],
+    eyebrow: ['Handy threading tool for eyebrows and facial hair.','Shape and clean up at home — no parlour visit needed.','Sent in a random color.', COD_LINE_EN]
+  };
+  function renderHighlights(key){
+    var list = document.getElementById('whyList');
+    list.innerHTML = '';
+    var items = (LANG === 'ur' ? HIGHLIGHTS[key] : HIGHLIGHTS_EN[key]) || [];
+    items.forEach(function(text){
+      var li = document.createElement('li');
+      li.textContent = text;
+      list.appendChild(li);
+    });
+    document.getElementById('lpWhy').style.display = items.length ? '' : 'none';
+  }
   var defaultTitle = document.title;
   var lpKey = null, lpPhotos = [], lpIndex = 0;
   var currentCategory = null;
@@ -1540,8 +2024,8 @@
     document.getElementById('lpNote').innerHTML = note ? '<p class="real-note" style="margin-top:12px"></p>' : '';
     if (note) document.querySelector('#lpNote .real-note').textContent = note.textContent;
     var safety = '';
-    if (key === 'heater') safety = '<div class="safety"><h3>⚠ Heater rod safety</h3><p>Only dip the metal coil part in water — never touch the water while the rod is plugged in, keep the plug and handle dry, and switch off and unplug before taking the rod out.</p></div>';
-    if (key === 'booster') safety = '<div class="safety"><h3>⚠ Gas booster — check photos carefully</h3><p>Please check all 4 original photos of the Super Speed booster above carefully before ordering this gas appliance, and follow the instructions that come with it.</p></div>';
+    if (key === 'heater') safety = tr('<div class="safety"><h3>⚠ Heater rod safety</h3><p>Only dip the metal coil part in water — never touch the water while the rod is plugged in, keep the plug and handle dry, and switch off and unplug before taking the rod out.</p></div>','<div class="safety"><h3>⚠ Heater rod ki hifazat</h3><p>Sirf metal coil wala hissa pani mein rakhein — jab rod plug lagi ho to pani ko haath na lagayein, plug aur handle geela na karein, aur rod nikalne se pehle switch off karke unplug karein.</p></div>');
+    if (key === 'booster') safety = tr('<div class="safety"><h3>⚠ Gas booster — check the photos carefully</h3><p>Please check all 4 original photos of the Super Speed booster above carefully before ordering this gas appliance, and follow the instructions that come with it.</p></div>','<div class="safety"><h3>⚠ Gas booster — photos gaur se check karein</h3><p>Is gas appliance ko order karne se pehle oopar di gayi Super Speed booster ki tamam 4 asal photos gaur se check kar lein, aur saath aane wali hidayat par amal karein.</p></div>');
     document.getElementById('lpSafety').innerHTML = safety;
 
     lpPhotos = [];
@@ -1558,7 +2042,7 @@
       var b = document.createElement('button');
       b.type = 'button';
       b.className = 'gal-thumb';
-      b.setAttribute('aria-label', p.name + ' photo ' + (idx + 1));
+      b.setAttribute('aria-label', p.name + tr(' photo ',' tasveer ') + (idx + 1));
       var im = document.createElement('img');
       im.src = ph.src; im.alt = ''; im.loading = 'lazy';
       b.appendChild(im);
@@ -1567,6 +2051,7 @@
     });
     lpShowPhoto(0);
 
+    renderHighlights(key);
     renderReviews(p.slug);
     var more = document.getElementById('lpMore');
     more.innerHTML = '';
@@ -1600,8 +2085,8 @@
     document.body.classList.add('view-product');
     document.title = PRODUCTS[key].name + ' — ' + fmt(PRODUCTS[key].price) + ' | Sasta Bazaar';
     stickyPrice.textContent = fmt(PRODUCTS[key].price);
-    stickySmall.textContent = 'FREE DELIVERY · Cash on Delivery';
-    stickyBtn.textContent = '🛒 Buy Now';
+    stickySmall.textContent = tr('FREE DELIVERY · Cash on Delivery','FREE DELIVERY · Cash on Delivery');
+    stickyBtn.textContent = tr('🛒 Buy Now','🛒 Abhi Order Karein');
     onScroll();
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
     if (push) { try { history.pushState({ product: slug }, '', '?product=' + slug); } catch (e) {} }
@@ -1615,8 +2100,8 @@
     document.title = defaultTitle;
     lpKey = null;
     stickyPrice.textContent = 'Sasta Bazaar';
-    stickySmall.textContent = 'Free Delivery · COD · 7 Din Ke Andar';
-    stickyBtn.textContent = '🛒 Shop Now';
+    stickySmall.textContent = tr('Free Delivery · COD · Within 7 Days','FREE Delivery · COD · 7 din ke andar');
+    stickyBtn.textContent = tr('🛒 Shop Now','🛒 Products Dekhein');
     onScroll();
     if (push) { try { history.pushState({}, '', window.location.pathname); } catch (e) {} }
     if (scrollToProducts) {
@@ -1664,7 +2149,7 @@
       if (mainImg) {
         mainImg.setAttribute('role', 'button');
         mainImg.setAttribute('tabindex', '0');
-        mainImg.setAttribute('aria-label', 'View product details: ' + (slugToKey[slug] ? PRODUCTS[slugToKey[slug]].name : slug));
+        mainImg.setAttribute('aria-label', tr('View product details: ','Product ki tafseel dekhein: ') + (slugToKey[slug] ? PRODUCTS[slugToKey[slug]].name : slug));
         mainImg.addEventListener('keydown', function(e){
           if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openProduct(slug, true); }
         });
@@ -1687,7 +2172,7 @@
       if (n > 0) {
         var badge = document.createElement('span');
         badge.className = 'gal-count';
-        badge.textContent = '📷 ' + n + (n === 1 ? ' photo' : ' photos');
+        badge.textContent = '📷 ' + n + tr(n === 1 ? ' photo' : ' photos', n === 1 ? ' tasveer' : ' tasaveer');
         gal.appendChild(badge);
       }
     })(countGals[cg]);
@@ -1744,10 +2229,12 @@
     if (filtering) {
       resultLine.innerHTML = '';
       var msg = document.createElement('span');
-      msg.textContent = visible + (visible === 1 ? ' product' : ' products') + ' mil' + (visible === 1 ? 'a' : 'e') + (q ? ' — "' + searchInput.value.trim() + '" ke liye' : '') + '. ';
+      msg.textContent = LANG === 'ur'
+        ? visible + (visible === 1 ? ' product' : ' products') + ' mil' + (visible === 1 ? 'a' : 'e') + (q ? ' — "' + searchInput.value.trim() + '" ke liye' : '') + '. '
+        : visible + (visible === 1 ? ' product' : ' products') + ' found' + (q ? ' for "' + searchInput.value.trim() + '"' : '') + '. ';
       var clear = document.createElement('button');
       clear.type = 'button';
-      clear.textContent = 'Saari products dikhao ✕';
+      clear.textContent = tr('Show all products ✕','Saari products dikhao ✕');
       clear.addEventListener('click', clearFilters);
       resultLine.appendChild(msg);
       resultLine.appendChild(clear);
@@ -1778,18 +2265,32 @@
      shareable link. Browser back returns to the full store, and a
      product opened from a category returns to that category. */
   var CATEGORIES = {
-    home:   { slug: 'home-kitchen', emoji: '🏠', name: 'Home & Kitchen' },
-    beauty: { slug: 'beauty-care', emoji: '💄', name: 'Beauty & Care' },
-    kids:   { slug: 'kids-gifts', emoji: '🎁', name: 'Kids & Gifts' },
-    baby:   { slug: 'baby', emoji: '👶', name: 'Baby' }
+    home:   { slug: 'home-kitchen', emoji: '🏠', name: 'Home & Kitchen', nameUr: 'Ghar aur Kitchen' },
+    beauty: { slug: 'beauty-care', emoji: '💄', name: 'Beauty & Care', nameUr: 'Beauty aur Care' },
+    kids:   { slug: 'kids-gifts', emoji: '🎁', name: 'Kids & Gifts', nameUr: 'Bachay aur Tohfe' },
+    baby:   { slug: 'baby', emoji: '👶', name: 'Baby', nameUr: 'Baby' }
   };
+  function catName(cat){ return LANG === 'ur' ? cat.nameUr : cat.name; }
+  function updateCatHead(){
+    var cat = CATEGORIES[currentCategory];
+    if (!cat) return;
+    var n = document.querySelectorAll('.card[data-cat="' + currentCategory + '"]').length;
+    document.getElementById('catTitle').textContent = cat.emoji + ' ' + catName(cat);
+    var sub = document.getElementById('catSub');
+    sub.innerHTML = '';
+    var strong = document.createElement('b');
+    strong.textContent = n + (n === 1 ? ' product' : ' products');
+    sub.appendChild(strong);
+    sub.appendChild(document.createTextNode(tr(' · FREE DELIVERY all over Pakistan · Cash on Delivery — pay when your parcel arrives',' · FREE DELIVERY poore Pakistan mein · Cash on Delivery — paisay parcel milne par dein')));
+    document.title = catName(cat) + tr(' — Sasta Bazaar | Free Delivery & COD',' — Sasta Bazaar | FREE Delivery aur Cash on Delivery');
+  }
   var catSlugToKey = {};
   for (var ck in CATEGORIES) { catSlugToKey[CATEGORIES[ck].slug] = ck; catSlugToKey[ck] = ck; }
 
   function resetStickyHome(){
     stickyPrice.textContent = 'Sasta Bazaar';
-    stickySmall.textContent = 'Free Delivery · COD · 7 Din Ke Andar';
-    stickyBtn.textContent = '🛒 Shop Now';
+    stickySmall.textContent = tr('Free Delivery · COD · Within 7 Days','FREE Delivery · COD · 7 din ke andar');
+    stickyBtn.textContent = tr('🛒 Shop Now','🛒 Products Dekhein');
     onScroll();
   }
 
@@ -1802,15 +2303,7 @@
     lpKey = null;
     document.body.classList.remove('view-product');
     document.body.classList.add('view-category');
-    var n = document.querySelectorAll('.card[data-cat="' + key + '"]').length;
-    document.getElementById('catTitle').textContent = cat.emoji + ' ' + cat.name;
-    var sub = document.getElementById('catSub');
-    sub.innerHTML = '';
-    var strong = document.createElement('b');
-    strong.textContent = n + (n === 1 ? ' product' : ' products');
-    sub.appendChild(strong);
-    sub.appendChild(document.createTextNode(' · FREE DELIVERY poore Pakistan mein · Cash on Delivery — paisay parcel milne par dein'));
-    document.title = cat.name + ' — Sasta Bazaar | Free Delivery & COD';
+    updateCatHead();
     applyFilter();
     resetStickyHome();
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
@@ -1865,10 +2358,10 @@
     var cat = CATEGORIES[currentCategory];
     var url = SITE_URL + '?category=' + cat.slug;
     if (navigator.share) {
-      navigator.share({ title: 'Sasta Bazaar', text: cat.emoji + ' ' + cat.name + ' — Sasta Bazaar, FREE DELIVERY + Cash on Delivery', url: url }).catch(function(){});
+      navigator.share({ title: 'Sasta Bazaar', text: cat.emoji + ' ' + catName(cat) + ' — Sasta Bazaar, FREE DELIVERY + Cash on Delivery', url: url }).catch(function(){});
     } else {
       copyText(url, function(ok){
-        toast(ok ? 'Category link copied — share it anywhere!' : 'Copy this link: ' + url);
+        toast(ok ? tr('Category link copied — share it anywhere!','Category ka link copy ho gaya — kahin bhi share karein!') : tr('Copy this link: ','Ye link copy karein: ') + url);
       });
     }
   });
@@ -1962,7 +2455,7 @@
       var catKey = card ? card.getAttribute('data-cat') : '';
       list.push({
         type: 'product', slug: p.slug, name: p.name, price: p.price, img: p.img,
-        hay: (p.name + ' ' + (SEARCH_KEYWORDS[p.slug] || '') + ' ' + (CATEGORIES[catKey] ? CATEGORIES[catKey].name : '')).toLowerCase()
+        hay: (p.name + ' ' + (SEARCH_KEYWORDS[p.slug] || '') + ' ' + (CATEGORIES[catKey] ? CATEGORIES[catKey].name + ' ' + CATEGORIES[catKey].nameUr : '')).toLowerCase()
       });
     }
     return list;
@@ -1970,7 +2463,7 @@
   function categoryItem(key){
     var cat = CATEGORIES[key];
     var n = document.querySelectorAll('.card[data-cat="' + key + '"]').length;
-    return { type: 'category', key: key, name: cat.name, emoji: cat.emoji, count: n };
+    return { type: 'category', key: key, name: catName(cat), emoji: cat.emoji, count: n };
   }
   function popularItems(){
     var items = [];
@@ -2003,7 +2496,7 @@
     var items = [];
     for (var s = 0; s < scored.length && items.length < 6; s++) items.push(scored[s].item);
     for (var key in CATEGORIES) {
-      var hay = (CATEGORIES[key].name + ' ' + CAT_KEYWORDS[key]).toLowerCase();
+      var hay = (CATEGORIES[key].name + ' ' + CATEGORIES[key].nameUr + ' ' + CAT_KEYWORDS[key]).toLowerCase();
       var catAll = true;
       for (var w2 = 0; w2 < words.length; w2++) if (hay.indexOf(words[w2]) === -1) catAll = false;
       if (catAll && items.length < 7) items.push(categoryItem(key));
@@ -2037,12 +2530,12 @@
     suggestEl.innerHTML = '';
     var head = document.createElement('div');
     head.className = 'sug-head';
-    head.textContent = q ? '🔍 Suggestions' : '🔥 Popular searches — zyada dhunde jaane wale';
+    head.textContent = q ? tr('🔍 Suggestions','🔍 Mashwaray') : tr('🔥 Popular searches','🔥 Zyada dhunde jaane wale');
     suggestEl.appendChild(head);
     if (!sugItems.length) {
       var empty = document.createElement('div');
       empty.className = 'sug-empty';
-      empty.textContent = '“' + searchInput.value.trim() + '” ke liye koi product nahi mila. Kuch aur likh kar dekhein — e.g. heater, cream, nails.';
+      empty.textContent = tr('No product found for “' + searchInput.value.trim() + '”. Try writing something else — e.g. heater, cream, nails.','“' + searchInput.value.trim() + '” ke liye koi product nahi mila. Kuch aur likh kar dekhein — e.g. heater, cream, nails.');
       suggestEl.appendChild(empty);
     }
     sugItems.forEach(function(item, idx){
@@ -2074,7 +2567,7 @@
         meta.appendChild(pr);
         meta.appendChild(document.createTextNode(' · FREE DELIVERY · Cash on Delivery'));
       } else {
-        meta.textContent = 'Category · ' + item.count + (item.count === 1 ? ' product' : ' products') + ' dekhein';
+        meta.textContent = tr('Category · See ' + item.count + (item.count === 1 ? ' product' : ' products'),'Category · ' + item.count + (item.count === 1 ? ' product' : ' products') + ' dekhein');
       }
       txt.appendChild(nm);
       txt.appendChild(meta);
@@ -2122,8 +2615,8 @@
     var advance = sel && sel.value === 'Advance Payment';
     document.getElementById('payNote').classList.toggle('show', !!advance);
     document.getElementById('tGrandLabel').textContent = advance
-      ? 'Total — Advance Payment (online)'
-      : 'Total — parcel milne par dein (COD)';
+      ? tr('Total — Advance Payment (online)','Total — Advance Payment (online)')
+      : tr('Total — pay when your parcel arrives (COD)','Total — parcel milne par dein (COD)');
   }
   for (var pr = 0; pr < payRadios.length; pr++) payRadios[pr].addEventListener('change', syncPayMethod);
   syncPayMethod();
@@ -2157,7 +2650,7 @@
       summary.innerHTML = '';
       var empty = document.createElement('p');
       empty.className = 'rev-empty';
-      empty.textContent = 'Abhi tak koi review nahi — pehle customer banein aur apna review dein.';
+      empty.textContent = tr('No reviews yet — be the first customer to leave a review.','Abhi tak koi review nahi — pehle customer banein aur apna review dein.');
       listEl.appendChild(empty);
       return;
     }
@@ -2171,7 +2664,7 @@
     summary.appendChild(starsSpan);
     summary.appendChild(document.createTextNode(' ' + avg.toFixed(1) + ' / 5 — ' + list.length + (list.length === 1 ? ' review' : ' reviews')));
     var sub = document.createElement('small');
-    sub.textContent = 'Ye reviews customers ne khud is website par diye hain.';
+    sub.textContent = tr('These reviews were written by customers themselves on this website.','Ye reviews customers ne khud is website par diye hain.');
     summary.appendChild(sub);
     list.slice().reverse().forEach(function(r){
       var item = document.createElement('div');
@@ -2218,9 +2711,9 @@
     var text = document.getElementById('revText').value.trim();
     var err = document.getElementById('revErr');
     var problem = '';
-    if (!revRating) problem = 'Pehle star rating dein — product ko kitne stars dein ge?';
-    else if (name.length < 2) problem = 'Apna naam likhein.';
-    else if (text.length < 3) problem = 'Apna review likhein — product kaisa laga?';
+    if (!revRating) problem = tr('Please give a star rating first — how many stars for this product?','Pehle star rating dein — product ko kitne stars dein ge?');
+    else if (name.length < 2) problem = tr('Please write your name.','Apna naam likhein.');
+    else if (text.length < 3) problem = tr('Please write your review — how was the product?','Apna review likhein — product kaisa laga?');
     if (problem) { err.textContent = problem; err.classList.add('show'); return; }
     err.classList.remove('show');
     var arr = loadReviews(slug);
@@ -2232,7 +2725,7 @@
     document.getElementById('revText').value = '';
     revRating = 0;
     paintRevStars();
-    toast('Shukriya! Aapka review lag gaya hai. ⭐');
+    toast(tr('Thank you! Your review has been posted. ⭐','Shukriya! Aapka review lag gaya hai. ⭐'));
     document.getElementById('lpReviews').scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
 
@@ -2249,6 +2742,9 @@
       if (rkey && priceEl) priceEl.textContent = fmt(PRODUCTS[rkey].price);
     }
   }
+
+  /* Apply the chosen language (English on a first visit). */
+  applyLang();
 </script>
 </body>
 </html>
