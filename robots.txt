@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://storepk.github.io/sasta-bazaar/sitemap.xml
