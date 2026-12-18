@@ -33,4 +33,13 @@
   <url><loc>https://storepk.github.io/sasta-bazaar/?product=matte-lipstick-set</loc></url>
   <url><loc>https://storepk.github.io/sasta-bazaar/?product=makeup-brush-set</loc></url>
   <url><loc>https://storepk.github.io/sasta-bazaar/?category=womens-essentials</loc></url>
+  <url><loc>https://storepk.github.io/sasta-bazaar/?product=leather-gloves</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://storepk.github.io/sasta-bazaar/?product=neck-warmer</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://storepk.github.io/sasta-bazaar/?product=humidifier</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://storepk.github.io/sasta-bazaar/?product=face-steamer</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://storepk.github.io/sasta-bazaar/?product=drain-cleaner</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://storepk.github.io/sasta-bazaar/?product=knee-warmers</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+    <url><loc>https://storepk.github.io/sasta-bazaar/?product=heating-belt</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://storepk.github.io/sasta-bazaar/?product=wool-shawl</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://storepk.github.io/sasta-bazaar/?product=tally-counter</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
 </urlset>

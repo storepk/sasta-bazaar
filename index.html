@@ -65,7 +65,7 @@
       "@id": "https://storepk.github.io/sasta-bazaar/#products",
       "name": "Sasta Bazaar Products",
       "description": "Daily-needs products available to order online in Pakistan with free delivery and Cash on Delivery.",
-      "numberOfItems": 32,
+      "numberOfItems": 35,
       "itemListElement": [
         {
           "@type": "ListItem",
@@ -1250,6 +1250,71 @@
               "availability": "https://schema.org/InStock"
             }
           }
+        },
+        {
+          "@type": "ListItem",
+          "position": 33,
+          "item": {
+            "@type": "Product",
+            "@id": "https://storepk.github.io/sasta-bazaar/?product=heating-belt#product",
+            "name": "Rechargeable Electric Heating Belt",
+            "description": "Rechargeable electric heating belt for cosy winter comfort at home — USB rechargeable warm belt for everyday use. Order online at Sasta Bazaar with FREE delivery all over Pakistan and Cash on Delivery.",
+            "image": "https://storepk.github.io/sasta-bazaar/og-image.jpg",
+            "category": "Women's Essentials",
+            "sku": "heating-belt",
+            "url": "https://storepk.github.io/sasta-bazaar/?product=heating-belt",
+            "offers": {
+              "@type": "Offer",
+              "url": "https://storepk.github.io/sasta-bazaar/?product=heating-belt",
+              "priceCurrency": "PKR",
+              "price": 2399,
+              "availability": "https://schema.org/InStock",
+              "priceValidUntil": "2027-01-01"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 34,
+          "item": {
+            "@type": "Product",
+            "@id": "https://storepk.github.io/sasta-bazaar/?product=wool-shawl#product",
+            "name": "Wool Shawl — White",
+            "description": "Soft white wool shawl for winter days and evenings — warm, light and goes with every dress. Order online at Sasta Bazaar with FREE delivery all over Pakistan and Cash on Delivery.",
+            "image": "https://storepk.github.io/sasta-bazaar/og-image.jpg",
+            "category": "Women's Essentials",
+            "sku": "wool-shawl",
+            "url": "https://storepk.github.io/sasta-bazaar/?product=wool-shawl",
+            "offers": {
+              "@type": "Offer",
+              "url": "https://storepk.github.io/sasta-bazaar/?product=wool-shawl",
+              "priceCurrency": "PKR",
+              "price": 1599,
+              "availability": "https://schema.org/InStock",
+              "priceValidUntil": "2027-01-01"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 35,
+          "item": {
+            "@type": "Product",
+            "@id": "https://storepk.github.io/sasta-bazaar/?product=tally-counter#product",
+            "name": "Digital Finger Tally Counter",
+            "description": "Digital finger tally counter for tasbeeh and daily counting — small, light and fits on your finger. Order online at Sasta Bazaar with FREE delivery all over Pakistan and Cash on Delivery.",
+            "image": "https://storepk.github.io/sasta-bazaar/og-image.jpg",
+            "category": "Home & Kitchen",
+            "sku": "tally-counter",
+            "url": "https://storepk.github.io/sasta-bazaar/?product=tally-counter",
+            "offers": {
+              "@type": "Offer",
+              "url": "https://storepk.github.io/sasta-bazaar/?product=tally-counter",
+              "priceCurrency": "PKR",
+              "price": 499,
+              "availability": "https://schema.org/InStock"
+            }
+          }
         }
       ]
     }
@@ -1932,13 +1997,13 @@
 
     <nav class="toolbar" aria-label="Filter products by category">
       <div class="filter-chips" id="filterChips">
-        <a class="fchip is-on" href="./" data-filter="all">🛍️ Saari Products <span class="cnt">(32)</span></a>
-        <a class="fchip" href="?category=home-kitchen" data-filter="home">🏠 Home &amp; Kitchen <span class="cnt">(9)</span></a>
+        <a class="fchip is-on" href="./" data-filter="all">🛍️ Saari Products <span class="cnt">(35)</span></a>
+        <a class="fchip" href="?category=home-kitchen" data-filter="home">🏠 Home &amp; Kitchen <span class="cnt">(10)</span></a>
         <a class="fchip" href="?category=winter-essentials" data-filter="winter">❄️ Winter Essentials <span class="cnt">(7)</span></a>
         <a class="fchip" href="?category=beauty-care" data-filter="beauty">💄 Beauty &amp; Care <span class="cnt">(11)</span></a>
         <a class="fchip" href="?category=kids-gifts" data-filter="kids">🎁 Kids &amp; Gifts <span class="cnt">(1)</span></a>
         <a class="fchip" href="?category=baby" data-filter="baby">👶 Baby <span class="cnt">(1)</span></a>
-        <a class="fchip" href="?category=womens-essentials" data-filter="women">👗 Women's Essentials <span class="cnt">(3)</span></a>
+        <a class="fchip" href="?category=womens-essentials" data-filter="women">👗 Women's Essentials <span class="cnt">(5)</span></a>
       </div>
       <p class="result-line" id="resultLine" role="status"></p>
     </nav>
@@ -1949,7 +2014,7 @@
       <button type="button" class="btn btn-dark" id="clearFilter">🛍️ Saari Products Dikhao</button>
     </div>
 
-    <h3 class="group-title" id="cat-home" data-group="home">🏠 Home &amp; Kitchen <span class="g-count">9 products</span></h3>
+    <h3 class="group-title" id="cat-home" data-group="home">🏠 Home &amp; Kitchen <span class="g-count">10 products</span></h3>
     <div class="grid" data-group-grid="home">
 
       <article class="card" id="product-heater-rod" data-cat="home">
@@ -2220,6 +2285,27 @@
           <button type="button" class="btn btn-share" data-share="drain-cleaner" aria-label="Share link for Sink &amp; Drain Cleaner Powder 100g">🔗 <span class="share-txt">Share</span></button>
         </div>
       </article>
+      <article class="card" id="product-tally-counter" data-cat="home">
+        <div class="gal" data-gal>
+          <img class="gal-main" src="assets/tally-counter-1.jpg" alt="Digital Finger Tally Counter — digital tally counter" loading="lazy" decoding="async" width="640" height="640" />
+          <div class="gal-thumbs">
+            <button type="button" class="gal-thumb is-active" data-full="assets/tally-counter-1.jpg" data-alt="Digital Finger Tally Counter — digital tally counter" aria-label="Digital tally counter photo 1"><img src="assets/tally-counter-1.jpg" alt="Digital Finger Tally Counter — digital tally counter" loading="lazy" decoding="async" width="640" height="640" /></button>
+            <button type="button" class="gal-thumb" data-full="assets/tally-counter-2.jpg" data-alt="Digital Finger Tally Counter — photo 2" aria-label="Digital tally counter photo 2"><img src="assets/tally-counter-2.jpg" alt="Digital Finger Tally Counter — photo 2" loading="lazy" decoding="async" width="640" height="640" /></button>
+            <button type="button" class="gal-thumb" data-full="assets/tally-counter-3.jpg" data-alt="Digital Finger Tally Counter — photo 3" aria-label="Digital tally counter photo 3"><img src="assets/tally-counter-3.jpg" alt="Digital Finger Tally Counter — photo 3" loading="lazy" decoding="async" width="640" height="640" /></button>
+            <button type="button" class="gal-thumb" data-full="assets/tally-counter-4.jpg" data-alt="Digital Finger Tally Counter — photo 4" aria-label="Digital tally counter photo 4"><img src="assets/tally-counter-4.jpg" alt="Digital Finger Tally Counter — photo 4" loading="lazy" decoding="async" width="640" height="640" /></button>
+          </div>
+        </div>
+        <a class="cat" href="?category=home-kitchen" data-category-link="home">Home &amp; Kitchen</a>
+        <h4><a class="p-link" href="?product=tally-counter" data-product-link="tally-counter">Digital Finger Tally Counter</a></h4>
+        <p class="desc">Small digital counter for tasbeeh and daily counting. Ungli par pehnein aur har ginti asani se note karein — chhota, halka aur rozana istemal ke liye perfect.</p>
+        <div class="p-row"><span class="p">Rs 499</span><span class="badge fd">FREE DELIVERY</span></div>
+        <div class="badges"><span class="badge stock">🔥 Only 10 left</span><span class="badge">Cash on Delivery</span><span class="badge">Finger Fit</span><span class="badge">Daily Counting</span><span class="badge">Trax · 7 din ke andar</span></div>
+        <div class="actions">
+          <button class="btn btn-buy" data-buy="tallycounter" aria-label="Buy Now: Digital Finger Tally Counter">🛒 Buy Now<span class="buy-sub">Abhi order karein · COD</span></button>
+          <button type="button" class="btn btn-share" data-share="tally-counter" aria-label="Share link for Digital Finger Tally Counter">🔗 <span class="share-txt">Share</span></button>
+        </div>
+      </article>
+
 
 
       <article class="card" id="product-lint-remover" data-cat="winter">
@@ -2606,7 +2692,7 @@
 
     </div>
 
-    <h3 class="group-title" id="cat-women" data-group="women">👗 Women's Essentials <span class="g-count">3 products</span></h3>
+    <h3 class="group-title" id="cat-women" data-group="women">👗 Women's Essentials <span class="g-count">5 products</span></h3>
     <div class="grid">
       <article class="card" id="product-cotton-padded-bra" data-cat="women">
         <div class="gal" data-gal>
@@ -2674,6 +2760,45 @@
           <button type="button" class="btn btn-share" data-share="silk-embroidered-bra" aria-label="Share link for Silk Embroidered Padded Bra for Women – Soft Silk Fabric, Stylish Embroidery (Random Color)">🔗 <span class="share-txt">Share</span></button>
         </div>
       </article>
+      <article class="card" id="product-heating-belt" data-cat="women">
+        <div class="gal" data-gal>
+          <img class="gal-main" src="assets/heating-belt-1.jpg" alt="Rechargeable Electric Heating Belt — electric heating belt" loading="lazy" decoding="async" width="640" height="640" />
+          <div class="gal-thumbs">
+            <button type="button" class="gal-thumb is-active" data-full="assets/heating-belt-1.jpg" data-alt="Rechargeable Electric Heating Belt — electric heating belt" aria-label="Electric heating belt photo 1"><img src="assets/heating-belt-1.jpg" alt="Rechargeable Electric Heating Belt — electric heating belt" loading="lazy" decoding="async" width="640" height="640" /></button>
+            <button type="button" class="gal-thumb" data-full="assets/heating-belt-2.jpg" data-alt="Rechargeable Electric Heating Belt — photo 2" aria-label="Electric heating belt photo 2"><img src="assets/heating-belt-2.jpg" alt="Rechargeable Electric Heating Belt — photo 2" loading="lazy" decoding="async" width="640" height="640" /></button>
+            <button type="button" class="gal-thumb" data-full="assets/heating-belt-3.jpg" data-alt="Rechargeable Electric Heating Belt — photo 3" aria-label="Electric heating belt photo 3"><img src="assets/heating-belt-3.jpg" alt="Rechargeable Electric Heating Belt — photo 3" loading="lazy" decoding="async" width="640" height="640" /></button>
+            <button type="button" class="gal-thumb" data-full="assets/heating-belt-4.jpg" data-alt="Rechargeable Electric Heating Belt — photo 4" aria-label="Electric heating belt photo 4"><img src="assets/heating-belt-4.jpg" alt="Rechargeable Electric Heating Belt — photo 4" loading="lazy" decoding="async" width="640" height="640" /></button>
+          </div>
+        </div>
+        <a class="cat" href="?category=womens-essentials" data-category-link="women">Women's Essentials</a>
+        <h4><a class="p-link" href="?product=heating-belt" data-product-link="heating-belt">Rechargeable Electric Heating Belt</a></h4>
+        <p class="desc">Rechargeable warm belt for cosy winter comfort at home. USB se charge karein aur sardi mein garmi ka aaram payein — ghar par rozana istemal ke liye.</p>
+        <div class="p-row"><span class="p">Rs 2,399</span><span class="was">Rs 2,499</span><span class="badge sale">🎉 New Year Sale −Rs 100</span><span class="badge fd">FREE DELIVERY</span></div>
+        <div class="badges"><span class="badge stock">🔥 Only 20 left</span><span class="badge">Cash on Delivery</span><span class="badge">USB Rechargeable</span><span class="badge">Warm Comfort</span><span class="badge">Trax · 7 din ke andar</span></div>
+        <div class="actions">
+          <button class="btn btn-buy" data-buy="heatingbelt" aria-label="Buy Now: Rechargeable Electric Heating Belt">🛒 Buy Now<span class="buy-sub">Abhi order karein · COD</span></button>
+          <button type="button" class="btn btn-share" data-share="heating-belt" aria-label="Share link for Rechargeable Electric Heating Belt">🔗 <span class="share-txt">Share</span></button>
+        </div>
+      </article>
+      <article class="card" id="product-wool-shawl" data-cat="women">
+        <div class="gal" data-gal>
+          <img class="gal-main" src="assets/wool-shawl-1.jpg" alt="Wool Shawl — White — wool shawl" loading="lazy" decoding="async" width="640" height="640" />
+          <div class="gal-thumbs">
+            <button type="button" class="gal-thumb is-active" data-full="assets/wool-shawl-1.jpg" data-alt="Wool Shawl — White — wool shawl" aria-label="Wool shawl photo 1"><img src="assets/wool-shawl-1.jpg" alt="Wool Shawl — White — wool shawl" loading="lazy" decoding="async" width="640" height="640" /></button>
+            <button type="button" class="gal-thumb" data-full="assets/wool-shawl-2.jpg" data-alt="Wool Shawl — White — photo 2" aria-label="Wool shawl photo 2"><img src="assets/wool-shawl-2.jpg" alt="Wool Shawl — White — photo 2" loading="lazy" decoding="async" width="640" height="640" /></button>
+          </div>
+        </div>
+        <a class="cat" href="?category=womens-essentials" data-category-link="women">Women's Essentials</a>
+        <h4><a class="p-link" href="?product=wool-shawl" data-product-link="wool-shawl">Wool Shawl — White</a></h4>
+        <p class="desc">Soft white wool shawl for winter days and evenings. Naram ooni shawl sardi mein garam rakhe — safed rang har dress ke saath chalta hai.</p>
+        <div class="p-row"><span class="p">Rs 1,599</span><span class="was">Rs 1,699</span><span class="badge sale">🎉 New Year Sale −Rs 100</span><span class="badge fd">FREE DELIVERY</span></div>
+        <div class="badges"><span class="badge stock">🔥 Only 20 left</span><span class="badge">Cash on Delivery</span><span class="badge">Soft Wool</span><span class="badge">Winter Warm</span><span class="badge">Trax · 7 din ke andar</span></div>
+        <div class="actions">
+          <button class="btn btn-buy" data-buy="woolshawl" aria-label="Buy Now: Wool Shawl — White">🛒 Buy Now<span class="buy-sub">Abhi order karein · COD</span></button>
+          <button type="button" class="btn btn-share" data-share="wool-shawl" aria-label="Share link for Wool Shawl — White">🔗 <span class="share-txt">Share</span></button>
+        </div>
+      </article>
+
     </div>
   </div>
 </section>
@@ -2993,6 +3118,9 @@
     facesteamer: { slug: "face-steamer", name: "Face Steamer & Inhaler 2-in-1", price: 1199, was: 1299, img: "assets/face-steamer-1.jpg" },
     draincleaner: { slug: "drain-cleaner", name: "Sink & Drain Cleaner Powder 100g", price: 699, img: "assets/drain-cleaner-1.jpg" },
     kneewarmers: { slug: "knee-warmers", name: "Cashmere Knee Warmers (Pair)", price: 1099, img: "assets/knee-warmers-1.jpg" },
+    heatingbelt: { slug: "heating-belt", name: "Rechargeable Electric Heating Belt", price: 2399, was: 2499, img: "assets/heating-belt-1.jpg" },
+    woolshawl: { slug: "wool-shawl", name: "Wool Shawl — White", price: 1599, was: 1699, img: "assets/wool-shawl-1.jpg" },
+    tallycounter: { slug: "tally-counter", name: "Digital Finger Tally Counter", price: 499, img: "assets/tally-counter-1.jpg" },
   };
   function fmt(n){ return "Rs " + n.toLocaleString("en-PK"); }
 
@@ -3775,7 +3903,7 @@
   function botAnswerEn(raw){
     var s = (raw || '').toLowerCase();
     function has(){ for (var i=0;i<arguments.length;i++){ if (s.indexOf(arguments[i]) !== -1) return true; } return false; }
-    if (SALE_ACTIVE && has('sale','offer','discount','new year')) return '🎉 The New Year Sale is on — valid until 1 January! Rs 100 OFF on products of Rs 1,299 and above: Gas Booster Rs 5,899 (was Rs 5,999), Blackhead Remover Rs 1,699 (was Rs 1,799), Smart Toothbrush Rs 1,299 (was Rs 1,399), Lip Gloss Set Rs 1,299 (was Rs 1,399), Baby Carrier Rs 1,199 (was Rs 1,299), Men\'s Leather Winter Gloves Rs 1,199 (was Rs 1,299) and Face Steamer & Inhaler Rs 1,199 (was Rs 1,299). FREE DELIVERY on all other products too, and both Cash on Delivery and Advance Payment are available.';
+    if (SALE_ACTIVE && has('sale','offer','discount','new year')) return '🎉 The New Year Sale is on — valid until 1 January! Rs 100 OFF on products of Rs 1,299 and above: Gas Booster Rs 5,899 (was Rs 5,999), Blackhead Remover Rs 1,699 (was Rs 1,799), Smart Toothbrush Rs 1,299 (was Rs 1,399), Lip Gloss Set Rs 1,299 (was Rs 1,399), Baby Carrier Rs 1,199 (was Rs 1,299), Men\'s Leather Winter Gloves Rs 1,199 (was Rs 1,299), Face Steamer & Inhaler Rs 1,199 (was Rs 1,299), Rechargeable Electric Heating Belt Rs 2,399 (was Rs 2,499) and Wool Shawl Rs 1,599 (was Rs 1,699). FREE DELIVERY on all other products too, and both Cash on Delivery and Advance Payment are available.';
     if (has('hot water bag','water bag','hand warmer','garam pani wala bag')) return 'Mini Hot Water Bag — Manual Fill, No Charging (Random Color) — Rs 699 with FREE DELIVERY. It is a manual bag: fill it with hot water for cosy warmth — no charging or electricity needed. Size 21cm × 15cm, random color.';
     if (has('faucet','sprayer','tap','degchi','sink')) return 'Turbo Flex 360 Degree Rotatable Kitchen Faucet Sprayer — Rs 699 with FREE DELIVERY. The 360° rotatable sprayer makes rinsing big pots and degchis easier. Please check your tap fitting/thread compatibility before ordering.';
     if (has('beanie','neck warmer','wool cap','winter cap','topi','muffler')) return 'Beanie Cap + Neck Warmer Set (2 Pcs) — Rs 999 with FREE DELIVERY. A warm wool cap with matching neck warmer for men and women — great for winter and bike rides.';
@@ -3811,7 +3939,7 @@
     if (LANG === 'en') return botAnswerEn(raw);
     var s = (raw || '').toLowerCase();
     function has(){ for (var i=0;i<arguments.length;i++){ if (s.indexOf(arguments[i]) !== -1) return true; } return false; }
-    if (SALE_ACTIVE && has('sale','offer','discount','new year')) return '🎉 New Year Sale chal rahi hai — 1 January tak valid! Rs 1,299 aur us se zyada wali products par Rs 100 OFF hai: Gas Booster Rs 5,899 (pehle Rs 5,999), Blackhead Remover Rs 1,699 (pehle Rs 1,799), Smart Toothbrush Rs 1,299 (pehle Rs 1,399), Lip Gloss Set Rs 1,299 (pehle Rs 1,399), Baby Carrier Rs 1,199 (pehle Rs 1,299), Men\'s Leather Winter Gloves Rs 1,199 (pehle Rs 1,299) aur Face Steamer & Inhaler Rs 1,199 (pehle Rs 1,299). Baaki sab products par bhi FREE DELIVERY hai, aur Cash on Delivery ya Advance Payment dono available hain.';
+    if (SALE_ACTIVE && has('sale','offer','discount','new year')) return '🎉 New Year Sale chal rahi hai — 1 January tak valid! Rs 1,299 aur us se zyada wali products par Rs 100 OFF hai: Gas Booster Rs 5,899 (pehle Rs 5,999), Blackhead Remover Rs 1,699 (pehle Rs 1,799), Smart Toothbrush Rs 1,299 (pehle Rs 1,399), Lip Gloss Set Rs 1,299 (pehle Rs 1,399), Baby Carrier Rs 1,199 (pehle Rs 1,299), Men\'s Leather Winter Gloves Rs 1,199 (pehle Rs 1,299), Face Steamer & Inhaler Rs 1,199 (pehle Rs 1,299), Rechargeable Electric Heating Belt Rs 2,399 (pehle Rs 2,499) aur Wool Shawl Rs 1,599 (pehle Rs 1,699). Baaki sab products par bhi FREE DELIVERY hai, aur Cash on Delivery ya Advance Payment dono available hain.';
     if (has('hot water bag','water bag','hand warmer','garam pani wala bag')) return 'Mini Hot Water Bag — Manual Fill, No Charging (Random Color) — Rs 699, FREE DELIVERY ke saath. Ye manual bag hai: is mein garam pani bhar kar garamahat lein — charging ya bijli ki zaroorat nahi. Size 21cm × 15cm hai, color random milega.';
     if (has('faucet','sprayer','tap','degchi','sink')) return 'Turbo Flex 360 Degree Rotatable Kitchen Faucet Sprayer — Rs 699, FREE DELIVERY ke saath. 360° ghoomne wala sprayer baray bartan aur degchiyan dhona asaan kar deta hai. Order se pehle apne tap ki fitting/thread compatibility lazmi check kar lein.';
     if (has('beanie','neck warmer','wool cap','winter cap','topi','muffler')) return 'Beanie Cap + Neck Warmer Set (2 Pcs) — Rs 999, FREE DELIVERY ke saath. Mardon aur khawateen ke liye garam wool cap matching neck warmer ke saath — sardi aur bike ride ke liye behtareen.';
@@ -4118,6 +4246,24 @@
       "Elastic fit — ghutne par aram se rehta hai, phisalta nahi.",
       "Sardi mein ghutne garam rakhe — buzurgon ke liye khaas mufeed.",
       COD_LINE
+    ],
+    heatingbelt: [
+      "USB se charge hota hai — baar baar battery badalne ki tension nahi.",
+      "Sardi mein garmi aur aaram ke liye garam belt.",
+      "Ghar par aaram se istemal karein — halka aur asaan design.",
+      COD_LINE
+    ],
+    woolshawl: [
+      "Naram ooni shawl — sardi ke liye garam aur aaramdah.",
+      "Safed rang — har dress ke saath suit kare.",
+      "Din aur shaam dono ke liye perfect — halki aur naram.",
+      COD_LINE
+    ],
+    tallycounter: [
+      "Ungli par aasani se fit ho jata hai — haath free rehta hai.",
+      "Tasbeeh aur rozana ginti ke liye perfect.",
+      "Chhota aur halka — jeb ya bag mein asani se rakhein.",
+      COD_LINE
     ]
   };
 
@@ -4139,7 +4285,10 @@
     eyebrow: ['Handy threading tool for eyebrows and facial hair.','Shape and clean up at home — no parlour visit needed.','Sent in a random color.', COD_LINE_EN],
     faucet: ['360° rotatable kitchen tap sprayer — point the water where you need it.','Makes rinsing big pots and degchis much easier.','Please check your tap fitting/thread compatibility before ordering.', COD_LINE_EN],
     hotwater: ['Manual hot water bag — fill it with hot water, no charging or electricity needed.','Size 21cm × 15cm, sent in a random color.','Cosy warmth and comfort for hands and feet in winter.', COD_LINE_EN],
-    beanie: ['2-piece set — wool beanie cap with matching neck warmer.','For men and women — keeps your head and neck warm in winter.','Great for cold mornings, outdoor work and bike rides.', COD_LINE_EN]
+    beanie: ['2-piece set — wool beanie cap with matching neck warmer.','For men and women — keeps your head and neck warm in winter.','Great for cold mornings, outdoor work and bike rides.', COD_LINE_EN],
+    heatingbelt: ["Charges by USB — no need to keep changing batteries.","A warm belt for cosy comfort in cold weather.","Easy to use at home — light and simple design.", COD_LINE_EN],
+    woolshawl: ["Soft wool shawl — warm and comfortable for winter.","White colour — goes with every dress.","Perfect for days and evenings — light and soft.", COD_LINE_EN],
+    tallycounter: ["Fits easily on your finger — your hand stays free.","Perfect for tasbeeh and daily counting.","Small and light — easy to keep in a pocket or bag.", COD_LINE_EN]
   };
   function renderHighlights(key){
     var list = document.getElementById('whyList');
@@ -4572,7 +4721,7 @@
     return true;
   }
 
-  /* Back to the full store: all 32 products, no category/search. */
+  /* Back to the full store: all 35 products, no category/search. */
   function goHomeAll(push, scrollToProducts){
     var wasView = document.body.classList.contains('view-category') || document.body.classList.contains('view-product');
     currentCategory = null;
